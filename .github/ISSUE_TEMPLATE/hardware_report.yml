@@ -1,0 +1,35 @@
+name: Hardware result
+description: Share a measured GPU run or a configuration that did not fit.
+title: "[Hardware] "
+body:
+  - type: input
+    id: device
+    attributes:
+      label: GPU, VRAM, driver and host RAM
+    validations:
+      required: true
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Configuration
+      description: Include repository commit, Emmy and model revisions, profile, budget, output length and command.
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - Completed with output parity
+        - Output parity failed
+        - Out of memory
+        - Build or runtime failure
+    validations:
+      required: true
+  - type: textarea
+    id: observations
+    attributes:
+      label: Observations
+      description: Give paired results and repeats or the first failure. Include the actual rate and billing assumptions for any cost estimate. Redact logs.
+    validations:
+      required: true

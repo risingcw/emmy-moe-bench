@@ -1,4 +1,4 @@
-# Install the CPU torch wheel first (see README). No serving stack or CUDA driver required.
+# Install the CPU torch wheel first (see docs/build.md). No serving stack or CUDA driver required.
 torch==2.12.1
 emmy-ml==0.3.27
 transformers==5.19.0

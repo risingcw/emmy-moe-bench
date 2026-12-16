@@ -1,0 +1,35 @@
+name: Reproduction problem
+description: Report a build failure or a mismatch between implementations.
+title: "[Reproduction] "
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - Replay or order fitting
+        - C / C++ or CUDA
+        - Emmy compilation or serving
+        - Report or study plan
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproducer
+      description: Include the commit, exact command and smallest public or synthetic trace that reproduces the problem.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: mismatch
+    attributes:
+      label: Expected and observed behavior
+      description: Include relevant counts or the first error. Omit credentials, private prompts and host identifiers.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS and tool versions
+      placeholder: Python, emmy-ml, compiler and CUDA versions where applicable

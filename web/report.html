@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>Expert placement · Emmy MoE Bench</title>
+    <style>
+      $style
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap brand">
+        <img width="46" height="46" src="data:image/png;base64,$logo" alt="" />
+        <strong>Emmy MoE Bench</strong>
+        <span class="divider"></span>
+        <span class="view">Replay explorer</span>
+        <button id="download" type="button">
+          Export CSV
+          <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <div>
+          <p class="eyebrow" id="scope">Offline replay</p>
+          <h1>Expert placement</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div
+          class="switcher"
+          id="scenarios"
+          role="group"
+          aria-label="Evaluation workload"
+        >
+          <button id="matched" type="button">Same hot set</button>
+          <button id="shifted" type="button">Different hot set</button>
+        </div>
+      </section>
+      <div class="layout">
+        <section class="panel plot">
+          <div class="line">
+            <label for="metric">Compare orders</label>
+            <select id="metric">
+              <option value="moves">Page moves</option>
+              <option value="misses">All misses</option>
+              <option value="resident">Resident hits</option>
+              <option value="slot_hits">Movable-slot hits</option>
+              <option value="direct">Direct host reads</option>
+            </select>
+          </div>
+          <div class="legend">
+            <span class="key a">Checkpoint</span>
+            <span class="key b">Profiled</span>
+          </div>
+          <svg
+            viewBox="0 0 640 280"
+            id="chart"
+            role="img"
+            aria-label="Counts by expert budget"
+          ></svg>
+          <div class="line">
+            <label for="budget">Expert budget per layer</label>
+            <output id="selection" for="budget"></output>
+          </div>
+          <input
+            id="budget"
+            type="range"
+            min="1"
+            aria-label="Expert budget per layer"
+          />
+          <div class="endpoints">
+            <span>1 expert</span>
+            <span id="limit"></span>
+          </div>
+        </section>
+        <section class="panel result" aria-live="polite">
+          <p class="eyebrow" id="direction">Profiled vs checkpoint</p>
+          <div class="big" id="delta"></div>
+          <p id="insight"></p>
+          <dl>
+            <div>
+              <dt class="key a">Checkpoint</dt>
+              <dd id="first"></dd>
+            </div>
+            <div>
+              <dt class="key b">Profiled</dt>
+              <dd id="second"></dd>
+            </div>
+            <div>
+              <dt>Difference</dt>
+              <dd id="difference"></dd>
+            </div>
+          </dl>
+          <p class="foot" id="other"></p>
+        </section>
+      </div>
+      <section class="panel map">
+        <div>
+          <p class="eyebrow">Device layout</p>
+          <h2 id="memory"></h2>
+          <p class="explain">
+            Permanent positions stay in memory. Each movable slot can hold a
+            different expert on the next step.
+          </p>
+        </div>
+        <div class="slots">
+          <div id="tiles" aria-hidden="true"></div>
+          <div class="legend">
+            <span class="key fixed">Resident</span>
+            <span class="key moving">Movable</span>
+            <span class="key off">Off device</span>
+          </div>
+        </div>
+      </section>
+      <details class="panel">
+        <summary>View the exact counts and definitions</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Measure</th>
+              <th>Checkpoint</th>
+              <th>Profiled</th>
+            </tr>
+          </thead>
+          <tbody id="values"></tbody>
+        </table>
+        <p>
+          Each expert pick is a resident hit, a movable-slot hit, a page move or
+          a direct host read. All misses include both page moves and direct
+          reads. A low budget can reduce copies by forcing more direct reads.
+          Compare both counts before choosing a policy.
+        </p>
+        <p id="notes"></p>
+      </details>
+      <footer>
+        Logical page counts only. Transfer time, model quality and GPU
+        throughput require separate measurements.
+      </footer>
+    </main>
+    <script type="application/json" id="dataset">
+      $payload
+    </script>
+    <script>
+      $javascript
+    </script>
+  </body>
+</html>
