@@ -1,0 +1,33 @@
+{
+  "scope": "local compile and link only",
+  "gpu_execution": false,
+  "targets": {
+    "sm_86": {
+      "make": "make cuda SM=86",
+      "linked_bytes": 1008664,
+      "elf_cuda_fatbin": true
+    },
+    "sm_89": {
+      "make": "make cuda SM=89",
+      "linked_bytes": 1008664,
+      "elf_cuda_fatbin": true
+    },
+    "sm_120": {
+      "make": "make cuda SM=120",
+      "linked_bytes": 1016856,
+      "elf_cuda_fatbin": true
+    }
+  },
+  "versions": {
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+    "nvcc": "Cuda compilation tools, release 13.0, V13.0.88"
+  },
+  "inputs": {
+    "native/coverage.cu": "6922350accb70dbcf9ad5e8d712d9420adca2a38a6897799c8776f3370f01b75",
+    "native/pager.c": "e86bd087f7d8410ce8d0fddd27f2d82c3b91a15010bafeece3f6fbb3e77195ba",
+    "native/pager.h": "0bd2babf5965a7d73f629a57c4936dc33b50dbbcc0811dd42105c9bfa76e8791",
+    "native/sweep.cpp": "a510755b5bec0fe653a986523ae632ffaccd2fdf707f41e420341e434a41ce6a",
+    "Makefile": "e6c43410a75117dce9408c1de3a145aca03f08d0e5ec562f17a2870d635e45a9"
+  }
+}

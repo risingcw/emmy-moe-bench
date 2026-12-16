@@ -1,2 +1,4 @@
 evidence/ptx/**/*.ptx linguist-generated=true
 docs/replay.svg linguist-generated=true
+
+docs/cloud/*.svg linguist-vendored=true

@@ -1,0 +1,39 @@
+{
+  "calibration": {
+    "code": [
+      "Escribe un iterador de Python que combine dos flujos ordenados de enteros. Explica cómo tratas los valores iguales.",
+      "Implementa una caché LRU con un diccionario y explica sus invariantes.",
+      "Escribe un programa breve en Python que lea un CSV y agrupe las filas por fecha.",
+      "Explica por qué una búsqueda binaria puede entrar en un bucle infinito y corrige el código en Python."
+    ],
+    "math": [
+      "Explica cómo calcular el área de un triángulo a partir de las longitudes de sus lados.",
+      "Calcula la suma de los primeros cien múltiplos positivos de siete con dos métodos.",
+      "Explica por qué la división entre cero no está definida en los números reales.",
+      "¿Cuál es la probabilidad de obtener exactamente tres caras en cinco lanzamientos de una moneda equilibrada?"
+    ],
+    "chat": [
+      "Ayuda a un estudiante nuevo a presentarse ante un grupo de estudio.",
+      "Sugiere formas de organizar un club de lectura en un pueblo pequeño.",
+      "Escribe una nota amable para agradecer a un vecino que haya regado mis plantas.",
+      "Da un ejemplo de cómo explicar una idea difícil sin tecnicismos."
+    ]
+  },
+  "evaluation": {
+    "code": [
+      "Implementa el cálculo de la mediana en un flujo de datos con dos montículos. Incluye pruebas.",
+      "Implementa en Python una ordenación topológica que detecte ciclos.",
+      "Explica e implementa el muestreo de reservorio para un flujo de longitud desconocida."
+    ],
+    "math": [
+      "Deduce la suma de los primeros n enteros impares positivos con dos métodos distintos.",
+      "Calcula la probabilidad de que la suma de dos dados equilibrados sea un número primo. Muestra el recuento.",
+      "Demuestra que el cubo de cualquier entero es congruente con 0, 1 o -1 módulo 9."
+    ],
+    "chat": [
+      "Una amiga está nerviosa porque se muda a otra ciudad. Escribe un mensaje cariñoso con tres ideas prácticas.",
+      "¿Cómo explicarías las mareas a un niño curioso de diez años?",
+      "Propón un fin de semana tranquilo en casa para dos personas con aficiones diferentes."
+    ]
+  }
+}

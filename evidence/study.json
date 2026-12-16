@@ -1,0 +1,35 @@
+{
+  "status": "planned only",
+  "gpu_classes": [
+    "4090",
+    "5090"
+  ],
+  "host_labels_per_gpu": 3,
+  "languages": [
+    "en",
+    "zh",
+    "es"
+  ],
+  "tasks": [
+    "code",
+    "math",
+    "chat"
+  ],
+  "calibration_profiles": 9,
+  "budgets": [
+    32,
+    48,
+    64,
+    80
+  ],
+  "lengths": [
+    128,
+    256,
+    512
+  ],
+  "trials": 648,
+  "measured_requests_per_trial": 324,
+  "measured_requests": 209952,
+  "measured_output_tokens": 62705664,
+  "bank_sha256": "2c44b62b94a2d48fe449942a86d2214a03433a5c8378ecba824b32248ca7c163"
+}

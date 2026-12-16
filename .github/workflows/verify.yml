@@ -30,6 +30,11 @@ jobs:
           python -m emmy_moe.experiment | diff evidence/plan.json -
           python -m emmy_moe.figure
           git diff --exit-code -- docs/replay.svg
+      - name: Compare native replay and check the multilingual plan
+        run: |
+          make native
+          python -m emmy_moe.native | diff evidence/native.json -
+          python -m emmy_moe.study --emit runs/study | diff evidence/study.json -
       - name: Install CPU wheel and offline compiler
         run: |
           python -m pip install torch==2.12.1+cpu --index-url https://download.pytorch.org/whl/cpu
@@ -40,3 +45,23 @@ jobs:
           python -m emmy_moe.replay --verify | diff evidence/replay.json -
       - name: Compile and assemble the paging program
         run: python -m emmy_moe.codegen --assemble
+
+  cuda-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build native CUDA verifier without GPU execution
+        run: |
+          python3 -m pip install --target "$RUNNER_TEMP/toolkit" -r requirements-nvcc.txt
+          export CUDA_HOME="$RUNNER_TEMP/toolkit/nvidia/cu13"
+          export PATH="$CUDA_HOME/bin:$PATH"
+          export LIBRARY_PATH="$CUDA_HOME/lib"
+          nvcc --version
+          for sm in 86 89 120
+          do
+            make cuda SM="$sm"
+            test -x "runs/native/sweep-sm$sm"
+          done

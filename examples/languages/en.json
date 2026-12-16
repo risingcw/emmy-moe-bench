@@ -1,0 +1,39 @@
+{
+  "calibration": {
+    "code": [
+      "Write a Python iterator that merges two sorted integer streams. Explain how you handle equal values.",
+      "Implement a dictionary-backed LRU cache and describe its invariants.",
+      "Write a small Python program that reads a CSV and groups rows by date.",
+      "Explain why a binary search can loop forever and provide corrected Python code."
+    ],
+    "math": [
+      "Show how to compute the area of a triangle from its side lengths.",
+      "Find the sum of the first 100 multiples of seven. Give two methods.",
+      "Explain why dividing by zero is undefined in the real numbers.",
+      "Compute the probability of getting exactly three heads in five fair coin flips."
+    ],
+    "chat": [
+      "Help a new student introduce themselves to a study group.",
+      "Suggest ways to start a reading club in a small village.",
+      "Write a friendly note thanking a neighbor for watering my plants.",
+      "Give an example of how to explain a difficult idea without using technical language."
+    ]
+  },
+  "evaluation": {
+    "code": [
+      "Write a streaming median implementation using two heaps. Include tests.",
+      "Implement topological sorting with cycle detection in Python.",
+      "Explain and implement reservoir sampling for a stream of unknown length."
+    ],
+    "math": [
+      "Derive the sum of the first n odd positive integers using two different methods.",
+      "Find the probability that two fair dice sum to a prime number. Show the counting.",
+      "Prove that every integer cube is congruent to 0, 1 or -1 modulo 9."
+    ],
+    "chat": [
+      "A friend is nervous about moving to a new city. Write a warm message with three practical ideas.",
+      "How would you explain tides to a curious ten-year-old?",
+      "Suggest a quiet weekend at home for two people with different hobbies."
+    ]
+  }
+}

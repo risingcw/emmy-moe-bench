@@ -1,0 +1,67 @@
+{
+  "backend": "sweep",
+  "cuda_resident_cross_check": false,
+  "total_comparisons": 1024,
+  "cases": {
+    "matched": [
+      {
+        "layer": 0,
+        "policy": "checkpoint",
+        "budgets_checked": 128,
+        "steps": 48,
+        "counter_sha256": "3364ff93b8cd3616978302213cda860b99b86d52a530aa1ed37e0e1d2eab4155"
+      },
+      {
+        "layer": 0,
+        "policy": "profiled",
+        "budgets_checked": 128,
+        "steps": 48,
+        "counter_sha256": "1814c2699cf7010b7910f98c813ed6cfe7befb174640f9ed8059e9aa32246166"
+      },
+      {
+        "layer": 1,
+        "policy": "checkpoint",
+        "budgets_checked": 128,
+        "steps": 48,
+        "counter_sha256": "0b2ad8eda0e2557f576d182018260f718c169232770c4a2f6bb70b4fd815f1e6"
+      },
+      {
+        "layer": 1,
+        "policy": "profiled",
+        "budgets_checked": 128,
+        "steps": 48,
+        "counter_sha256": "dd496e1295efe12a446a2692ca6f7559767218829a79e53e87464768bf58442f"
+      }
+    ],
+    "shifted": [
+      {
+        "layer": 0,
+        "policy": "checkpoint",
+        "budgets_checked": 128,
+        "steps": 48,
+        "counter_sha256": "52141ec205a026cf0612adeab08c5b56dc241d19a22ac113ed3e8c2cabc366bb"
+      },
+      {
+        "layer": 0,
+        "policy": "profiled",
+        "budgets_checked": 128,
+        "steps": 48,
+        "counter_sha256": "5640f3e9ad6e4ede47797e8276a233b741aa1c31df665a800a6f7f47e0e06fc2"
+      },
+      {
+        "layer": 1,
+        "policy": "checkpoint",
+        "budgets_checked": 128,
+        "steps": 48,
+        "counter_sha256": "1b48159491e9dee3e6e3dff27c67338a6445975415c60967e434cf14ea0bb75d"
+      },
+      {
+        "layer": 1,
+        "policy": "profiled",
+        "budgets_checked": 128,
+        "steps": 48,
+        "counter_sha256": "2d2654b88fe35beaaf08e46d61c8ed22583c27f76028d4f14ed5859ceefe2522"
+      }
+    ]
+  }
+}
