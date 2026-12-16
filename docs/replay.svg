@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Arial, sans-serif">
+  <title id="title">Synthetic decode replay, page moves per 768 expert selections</title>
+  <desc id="desc">Profiled placement reduces moves when the hot set is unchanged and increases them after a shift. Counts only, no GPU timing.</desc>
+  <rect x="0" y="0" width="1000" height="420" fill="#0e1827" rx="16" />
+  <text x="34" y="35" fill="#94dcd7" font-size="14" font-weight="700" text-anchor="start">SYNTHETIC REPLAY    /    768 EXPERT PICKS PER CASE</text>
+  <text x="34" y="74" fill="white" font-size="27" font-weight="700" text-anchor="start">How often does the pager move a page?</text>
+  <rect x="766" y="25" width="17" height="12" fill="#9aaed6" rx="2" />
+  <text x="794" y="37" fill="#dee7f3" font-size="16" font-weight="400" text-anchor="start">Checkpoint order</text>
+  <rect x="766" y="53" width="17" height="12" fill="#4ad7b0" rx="2" />
+  <text x="794" y="65" fill="#dee7f3" font-size="16" font-weight="400" text-anchor="start">Profiled order</text>
+  <rect x="34" y="102" width="448" height="288" fill="#162439" rx="9" />
+  <text x="53" y="136" fill="#fff" font-size="19" font-weight="700" text-anchor="start">Same hot set</text>
+  <text x="462" y="135" fill="#a9bdd3" font-size="14" font-weight="400" text-anchor="end">Page moves</text>
+  <text x="54" y="180" fill="#a9bdd3" font-size="16" font-weight="700" text-anchor="start">32</text>
+  <rect x="94" y="159" width="232.8" height="12" fill="#9aaed6" rx="2" />
+  <text x="334.8" y="170" fill="#9aaed6" font-size="14" font-weight="700" text-anchor="start">473</text>
+  <rect x="94" y="176" width="132.4" height="12" fill="#4ad7b0" rx="2" />
+  <text x="234.4" y="187" fill="#4ad7b0" font-size="14" font-weight="700" text-anchor="start">269</text>
+  <text x="54" y="229" fill="#a9bdd3" font-size="16" font-weight="700" text-anchor="start">48</text>
+  <rect x="94" y="208" width="197.9" height="12" fill="#9aaed6" rx="2" />
+  <text x="299.9" y="219" fill="#9aaed6" font-size="14" font-weight="700" text-anchor="start">402</text>
+  <rect x="94" y="225" width="79.7" height="12" fill="#4ad7b0" rx="2" />
+  <text x="181.7" y="236" fill="#4ad7b0" font-size="14" font-weight="700" text-anchor="start">162</text>
+  <text x="54" y="278" fill="#a9bdd3" font-size="16" font-weight="700" text-anchor="start">64</text>
+  <rect x="94" y="257" width="163.9" height="12" fill="#9aaed6" rx="2" />
+  <text x="265.9" y="268" fill="#9aaed6" font-size="14" font-weight="700" text-anchor="start">333</text>
+  <rect x="94" y="274" width="63.0" height="12" fill="#4ad7b0" rx="2" />
+  <text x="165.0" y="285" fill="#4ad7b0" font-size="14" font-weight="700" text-anchor="start">128</text>
+  <text x="54" y="327" fill="#a9bdd3" font-size="16" font-weight="700" text-anchor="start">80</text>
+  <rect x="94" y="306" width="117.6" height="12" fill="#9aaed6" rx="2" />
+  <text x="219.6" y="317" fill="#9aaed6" font-size="14" font-weight="700" text-anchor="start">239</text>
+  <rect x="94" y="323" width="44.8" height="12" fill="#4ad7b0" rx="2" />
+  <text x="146.8" y="334" fill="#4ad7b0" font-size="14" font-weight="700" text-anchor="start">91</text>
+  <line x1="52" y1="354" x2="464" y2="354" stroke="#34465c" stroke-width="1" />
+  <text x="54" y="377" fill="#a9bdd3" font-size="14" font-weight="400" text-anchor="start">Rows show the expert budget per layer</text>
+  <rect x="518" y="102" width="448" height="288" fill="#162439" rx="9" />
+  <text x="537" y="136" fill="#fff" font-size="19" font-weight="700" text-anchor="start">Different hot set</text>
+  <text x="946" y="135" fill="#a9bdd3" font-size="14" font-weight="400" text-anchor="end">Page moves</text>
+  <text x="538" y="180" fill="#a9bdd3" font-size="16" font-weight="700" text-anchor="start">32</text>
+  <rect x="578" y="159" width="262.8" height="12" fill="#9aaed6" rx="2" />
+  <text x="848.8" y="170" fill="#9aaed6" font-size="14" font-weight="700" text-anchor="start">534</text>
+  <rect x="578" y="176" width="303.2" height="12" fill="#4ad7b0" rx="2" />
+  <text x="889.2" y="187" fill="#4ad7b0" font-size="14" font-weight="700" text-anchor="start">616</text>
+  <text x="538" y="229" fill="#a9bdd3" font-size="16" font-weight="700" text-anchor="start">48</text>
+  <rect x="578" y="208" width="214.6" height="12" fill="#9aaed6" rx="2" />
+  <text x="800.6" y="219" fill="#9aaed6" font-size="14" font-weight="700" text-anchor="start">436</text>
+  <rect x="578" y="225" width="277.6" height="12" fill="#4ad7b0" rx="2" />
+  <text x="863.6" y="236" fill="#4ad7b0" font-size="14" font-weight="700" text-anchor="start">564</text>
+  <text x="538" y="278" fill="#a9bdd3" font-size="16" font-weight="700" text-anchor="start">64</text>
+  <rect x="578" y="257" width="173.2" height="12" fill="#9aaed6" rx="2" />
+  <text x="759.2" y="268" fill="#9aaed6" font-size="14" font-weight="700" text-anchor="start">352</text>
+  <rect x="578" y="274" width="224.4" height="12" fill="#4ad7b0" rx="2" />
+  <text x="810.4" y="285" fill="#4ad7b0" font-size="14" font-weight="700" text-anchor="start">456</text>
+  <text x="538" y="327" fill="#a9bdd3" font-size="16" font-weight="700" text-anchor="start">80</text>
+  <rect x="578" y="306" width="128.5" height="12" fill="#9aaed6" rx="2" />
+  <text x="714.5" y="317" fill="#9aaed6" font-size="14" font-weight="700" text-anchor="start">261</text>
+  <rect x="578" y="323" width="169.8" height="12" fill="#4ad7b0" rx="2" />
+  <text x="755.8" y="334" fill="#4ad7b0" font-size="14" font-weight="700" text-anchor="start">345</text>
+  <line x1="536" y1="354" x2="948" y2="354" stroke="#34465c" stroke-width="1" />
+  <text x="538" y="377" fill="#a9bdd3" font-size="14" font-weight="400" text-anchor="start">Rows show the expert budget per layer</text>
+</svg>

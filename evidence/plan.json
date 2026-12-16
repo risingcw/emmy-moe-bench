@@ -1,0 +1,40 @@
+{
+  "model": "Qwen/Qwen3-30B-A3B-FP8",
+  "model_revision": "d206ba732169f29bb77fbf80fc2c4b81d4d30782",
+  "emmy_revision": "c35a9fd46bf107de282c89e684ab035a90ca1cd6",
+  "budget": 64,
+  "resident": 56,
+  "slots": 8,
+  "sequence": [
+    "checkpoint",
+    "profiled",
+    "profiled",
+    "checkpoint"
+  ],
+  "tokens": 128,
+  "repeats": 3,
+  "hourly_usd": null,
+  "prompts_sha256": "a17531691318287e16549aa3b27527a22744ea64c0cb2d726eec2672fb057c7e",
+  "measured_requests": 108,
+  "server_command": [
+    "serve",
+    "Qwen/Qwen3-30B-A3B-FP8@d206ba732169f29bb77fbf80fc2c4b81d4d30782",
+    "--",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8123",
+    "--runner",
+    "generate",
+    "--max-num-seqs",
+    "1",
+    "--max-model-len",
+    "2048",
+    "--max-num-batched-tokens",
+    "2048",
+    "--no-enable-prefix-caching",
+    "--enforce-eager",
+    "--seed",
+    "42"
+  ]
+}

@@ -8,3 +8,5 @@ runs/
 .env*
 *.cubin
 *.log
+
+.venv-*/

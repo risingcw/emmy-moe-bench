@@ -1,0 +1,26 @@
+{
+  "calibration": [
+    "Write a Python iterator that merges two sorted integer streams. Explain how you handle equal values.\n",
+    "Implement a dictionary-backed LRU cache and describe its invariants.\n",
+    "Write a small Python program that reads a CSV and groups rows by date.\n",
+    "Explain why a binary search can loop forever and provide corrected Python code.\n"
+  ],
+  "warmup": "Give a short explanation of how a sundial works.\n",
+  "evaluation": {
+    "code": [
+      "Write a streaming median implementation using two heaps. Include tests.\n",
+      "Implement topological sorting with cycle detection in Python.\n",
+      "Explain and implement reservoir sampling for a stream of unknown length.\n"
+    ],
+    "math": [
+      "Derive the sum of the first n odd positive integers using two different methods.\n",
+      "Find the probability that two fair dice sum to a prime number. Show the counting.\n",
+      "Prove that every integer cube is congruent to 0, 1 or -1 modulo 9.\n"
+    ],
+    "chat": [
+      "A friend is nervous about moving to a new city. Write a warm message with three practical ideas.\n",
+      "How would you explain tides to a curious ten-year-old?\n",
+      "Suggest a quiet weekend at home for two people with different hobbies.\n"
+    ]
+  }
+}
