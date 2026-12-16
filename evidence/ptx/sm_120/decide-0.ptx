@@ -1,0 +1,451 @@
+.version 8.7
+.target sm_120
+.address_size 64
+
+.shared .align 4 .b8 k_37af11ad2be6_shared_0[16];
+.visible .entry k_37af11ad2be6(
+	.param .u64 .ptr .align 16 k_37af11ad2be6_param_0,
+	.param .u64 .ptr .align 16 k_37af11ad2be6_param_1,
+	.param .u64 .ptr .align 16 k_37af11ad2be6_param_2,
+	.param .u64 .ptr .align 16 k_37af11ad2be6_param_3,
+	.param .u64 .ptr .align 16 k_37af11ad2be6_param_4,
+	.param .u64 .ptr .align 16 k_37af11ad2be6_param_5,
+	.param .u64 .ptr .align 16 k_37af11ad2be6_param_6,
+	.param .u64 .ptr .align 16 k_37af11ad2be6_param_7,
+	.param .u64 .ptr .align 16 k_37af11ad2be6_param_8,
+	.param .u64 .ptr .align 16 k_37af11ad2be6_param_9,
+	.param .u64 .ptr .align 16 k_37af11ad2be6_param_10,
+	.param .u64 .ptr .align 16 k_37af11ad2be6_param_11,
+	.param .u64 .ptr .align 16 k_37af11ad2be6_param_12,
+	.param .u64 .ptr .align 16 k_37af11ad2be6_param_13
+)
+.maxntid 128, 1, 1
+.minnctapersm 1
+{
+	.reg .pred %p<42>;
+	.reg .b32 %r<47>;
+	.reg .b64 %rd<70>;
+	.reg .f32 %f<68>;
+	griddepcontrol.wait;
+	ld.param.u64 %rd0, [k_37af11ad2be6_param_0];
+	ld.param.u64 %rd1, [k_37af11ad2be6_param_1];
+	ld.param.u64 %rd2, [k_37af11ad2be6_param_2];
+	ld.param.u64 %rd3, [k_37af11ad2be6_param_3];
+	ld.param.u64 %rd4, [k_37af11ad2be6_param_4];
+	ld.param.u64 %rd5, [k_37af11ad2be6_param_5];
+	ld.param.u64 %rd6, [k_37af11ad2be6_param_6];
+	ld.param.u64 %rd7, [k_37af11ad2be6_param_7];
+	ld.param.u64 %rd8, [k_37af11ad2be6_param_8];
+	ld.param.u64 %rd9, [k_37af11ad2be6_param_9];
+	ld.param.u64 %rd10, [k_37af11ad2be6_param_10];
+	ld.param.u64 %rd11, [k_37af11ad2be6_param_11];
+	ld.param.u64 %rd12, [k_37af11ad2be6_param_12];
+	ld.param.u64 %rd13, [k_37af11ad2be6_param_13];
+	// Grid(axes=(a0_co in 0..128), decode=(thread_idx.x), block_threads=128):
+	mov.u32 %r0, %tid.x;
+	// let i32 lane = thread_idx.x % 32
+	and.b32 %r1, %r0, 31;
+	// let i32 warp = thread_idx.x / 32
+	shr.s32 %r2, %r0, 5;
+	// init f32 acc0 = 0
+	mov.f32 %f0, 0f00000000;
+	// if a0_co < 9:
+	setp.lt.s32 %p0, %r0, 9;
+	@!%p0 bra L1;
+	// i64 in1__u0 = load buf13[a0_co]
+	mul.wide.s32 %rd14, %r0, 8;
+	add.s64 %rd15, %rd7, %rd14;
+	ld.global.nc.s64 %rd16, [%rd15];
+	// i32 in2__u0 = load buf4[(int)in1__u0 < 0 ? (int)in1__u0 + 129 : (int)in1__u0]
+	cvt.u32.u64 %r3, %rd16;
+	setp.lt.s32 %p1, %r3, 0;
+	add.s32 %r4, %r3, 129;
+	selp.s32 %r5, %r4, %r3, %p1;
+	mul.wide.s32 %rd17, %r5, 4;
+	add.s64 %rd18, %rd2, %rd17;
+	ld.global.nc.s32 %r6, [%rd18];
+	// f32 in2__u0__f32 = (f32)in2__u0
+	cvt.rn.f32.s32 %f1, %r6;
+	// bool v0__u0 = 0.0 != in2__u0__f32
+	setp.neu.ftz.f32 %p2, 0f00000000, %f1;
+	// bool in0__u0 = load buf3[a0_co]
+	cvt.s64.s32 %rd19, %r0;
+	add.s64 %rd20, %rd1, %rd19;
+	ld.global.nc.u8 %r7, [%rd20];
+	setp.ne.u32 %p3, %r7, 0;
+	// f32 v0__u0__f32 = (f32)v0__u0
+	selp.f32 %f2, 0f3F800000, 0f00000000, %p2;
+	// f32 in0__u0__f32 = (f32)in0__u0
+	selp.f32 %f3, 0f3F800000, 0f00000000, %p3;
+	// f32 v1__u0__f32 = v0__u0__f32 | in0__u0__f32
+	or.pred %p4, %p2, %p3;
+	selp.f32 %f4, 0f3F800000, 0f00000000, %p4;
+	// bool v1__u0 = (bool)v1__u0__f32
+	// f32 v1__u0__f32_1 = (f32)v1__u0
+	// f32 v2__u0__f32 = bitwise_not(v1__u0__f32_1)
+	selp.f32 %f5, 0f00000000, 0f3F800000, %p4;
+	// bool v2__u0 = (bool)v2__u0__f32
+	setp.neu.ftz.f32 %p5, %f5, 0f00000000;
+	// i64 v3__u0 = (i64)v2__u0
+	selp.s64 %rd21, 1, 0, %p5;
+	// f32 v3__u0__f32 = (f32)v3__u0
+	selp.f32 %f6, 0f3F800000, 0f00000000, %p5;
+	// f32 acc0 <- add(acc0, v3__u0__f32) over a0_co
+	add.rn.ftz.f32 %f0, %f0, %f6;
+L1:
+	// WarpShuffle(state=(acc0), state_b=(acc0__o), length=32):
+	activemask.b32 %r8;
+	mov.b32 %r9, %f0;
+	shfl.sync.bfly.b32 %r10, %r9, 16, 31, %r8;
+	mov.b32 %f7, %r10;
+	// acc0 = acc0 + acc0__o
+	add.rn.ftz.f32 %f0, %f0, %f7;
+	mov.b32 %r11, %f0;
+	shfl.sync.bfly.b32 %r12, %r11, 8, 31, %r8;
+	mov.b32 %f9, %r12;
+	// acc0 = acc0 + acc0__o
+	add.rn.ftz.f32 %f0, %f0, %f9;
+	mov.b32 %r13, %f0;
+	shfl.sync.bfly.b32 %r14, %r13, 4, 31, %r8;
+	mov.b32 %f11, %r14;
+	// acc0 = acc0 + acc0__o
+	add.rn.ftz.f32 %f0, %f0, %f11;
+	mov.b32 %r15, %f0;
+	shfl.sync.bfly.b32 %r16, %r15, 2, 31, %r8;
+	mov.b32 %f13, %r16;
+	// acc0 = acc0 + acc0__o
+	add.rn.ftz.f32 %f0, %f0, %f13;
+	mov.b32 %r17, %f0;
+	shfl.sync.bfly.b32 %r18, %r17, 1, 31, %r8;
+	mov.b32 %f15, %r18;
+	// acc0 = acc0 + acc0__o
+	add.rn.ftz.f32 %f0, %f0, %f15;
+	// Smem(name=acc0_smem, extents=(4))
+	mov.u32 %r19, k_37af11ad2be6_shared_0;
+	// if 0 == lane:
+	setp.eq.s32 %p6, %r1, 0;
+	@!%p6 bra L2;
+	// f32 acc0_smem[warp] = acc0
+	shl.b32 %r20, %r2, 2;
+	add.s32 %r21, %r19, %r20;
+	st.shared.f32 [%r21], %f0;
+L2:
+	// Sync
+	bar.sync 0;
+	// TreeHalve(bufs=(acc0_smem), state=(acc0), state_b=(acc0__o), length=4, tid_var=warp, lane=lane):
+	setp.lt.s32 %p7, %r0, 4;
+	@!%p7 bra L3;
+	shl.b32 %r22, %r0, 2;
+	add.s32 %r23, %r19, %r22;
+	ld.shared.f32 %f17, [%r23];
+	mov.b32 %r24, %f17;
+	shfl.sync.bfly.b32 %r25, %r24, 2, 31, 15;
+	mov.b32 %f18, %r25;
+	// acc0 = acc0 + acc0__o
+	add.rn.ftz.f32 %f17, %f17, %f18;
+	mov.b32 %r26, %f17;
+	shfl.sync.bfly.b32 %r27, %r26, 1, 31, 15;
+	mov.b32 %f20, %r27;
+	// acc0 = acc0 + acc0__o
+	add.rn.ftz.f32 %f17, %f17, %f20;
+	setp.eq.s32 %p8, %r0, 0;
+	@!%p8 bra L4;
+	st.shared.f32 [%r19], %f17;
+L4:
+L3:
+	bar.sync 0;
+	ld.shared.f32 %f0, [%r19];
+	// i64 v4 = (i64)acc0
+	cvt.rzi.ftz.s64.f32 %rd22, %f0;
+	// i64 in3 = load buf6[0]
+	ld.global.nc.s64 %rd23, [%rd4];
+	// i64 in4 = load buf5[0]
+	ld.global.nc.s64 %rd24, [%rd3];
+	// for a2 in 0..129:
+	mov.f32 %f22, 0f00000000;
+	mov.u64 %rd25, 0;
+	mul.wide.s32 %rd31, %r0, 129;
+	add.s64 %rd32, %rd0, %rd31;
+	mov.u32 %r28, 0;
+L5:
+	// i32 in6__u0 = load buf4[a2]
+	shl.b64 %rd26, %rd25, 2;
+	add.s64 %rd27, %rd2, %rd26;
+	ld.global.nc.s32 %r29, [%rd27];
+	// f32 in6__u0__f32 = (f32)in6__u0
+	cvt.rn.f32.s32 %f23, %r29;
+	// bool v5__u0 = 0.0 != in6__u0__f32
+	setp.neu.ftz.f32 %p9, 0f00000000, %f23;
+	// i64 in7__u0 = load buf9[a2]
+	shl.b64 %rd28, %rd25, 3;
+	add.s64 %rd29, %rd5, %rd28;
+	ld.global.nc.s64 %rd30, [%rd29];
+	// bool v6__u0 = in7__u0 < in4
+	setp.lt.s64 %p10, %rd30, %rd24;
+	// f32 v6__u0__f32 = (f32)v6__u0
+	selp.f32 %f24, 0f3F800000, 0f00000000, %p10;
+	// f32 v7__u0__f32 = bitwise_not(v6__u0__f32)
+	selp.f32 %f25, 0f00000000, 0f3F800000, %p10;
+	// bool v7__u0 = (bool)v7__u0__f32
+	setp.neu.ftz.f32 %p11, %f25, 0f00000000;
+	// f32 v5__u0__f32 = (f32)v5__u0
+	selp.f32 %f26, 0f3F800000, 0f00000000, %p9;
+	// f32 v7__u0__f32_1 = (f32)v7__u0
+	selp.f32 %f27, 0f3F800000, 0f00000000, %p11;
+	// f32 v8__u0__f32 = v5__u0__f32 & v7__u0__f32_1
+	and.pred %p12, %p9, %p11;
+	selp.f32 %f28, 0f3F800000, 0f00000000, %p12;
+	// bool v8__u0 = (bool)v8__u0__f32
+	// bool in5__u0 = load buf0[129 * a0_co + a2]
+	mul.lo.s64 %rd33, %rd25, 1;
+	add.s64 %rd34, %rd32, %rd33;
+	ld.global.nc.u8 %r30, [%rd34];
+	setp.ne.u32 %p13, %r30, 0;
+	// f32 v8__u0__f32_1 = (f32)v8__u0
+	// f32 in5__u0__f32 = (f32)in5__u0
+	selp.f32 %f29, 0f3F800000, 0f00000000, %p13;
+	// f32 v9__u0__f32 = v8__u0__f32_1 & in5__u0__f32
+	and.pred %p14, %p12, %p13;
+	selp.f32 %f30, 0f3F800000, 0f00000000, %p14;
+	// bool v9__u0 = (bool)v9__u0__f32
+	// i64 v10__u0 = (i64)v9__u0
+	selp.s64 %rd35, 1, 0, %p14;
+	// f32 v10__u0__f32 = (f32)v10__u0
+	// f32 acc1__u0 <- add(acc1__u0, v10__u0__f32) over a2
+	add.rn.ftz.f32 %f22, %f22, %f30;
+	add.s64 %rd25, %rd25, 1;
+	add.s32 %r28, %r28, 1;
+	setp.lt.s32 %p15, %r28, 129;
+	@%p15 bra L5;
+	// i64 v11__u0 = (i64)acc1__u0
+	cvt.rzi.ftz.s64.f32 %rd36, %f22;
+	// bool v12__u0 = v11__u0 < v4
+	setp.lt.s64 %p16, %rd36, %rd22;
+	// i32 in9__u0 = load buf4[a0_co]
+	mul.wide.s32 %rd37, %r0, 4;
+	add.s64 %rd38, %rd2, %rd37;
+	ld.global.nc.s32 %r31, [%rd38];
+	// f32 in9__u0__f32 = (f32)in9__u0
+	cvt.rn.f32.s32 %f31, %r31;
+	// bool v13__u0 = 0.0 != in9__u0__f32
+	setp.neu.ftz.f32 %p17, 0f00000000, %f31;
+	// i64 in10__u0 = load buf9[a0_co]
+	mul.wide.s32 %rd39, %r0, 8;
+	add.s64 %rd40, %rd5, %rd39;
+	ld.global.nc.s64 %rd41, [%rd40];
+	// bool v14__u0 = in10__u0 < in4
+	setp.lt.s64 %p18, %rd41, %rd24;
+	// f32 v13__u0__f32 = (f32)v13__u0
+	selp.f32 %f32, 0f3F800000, 0f00000000, %p17;
+	// f32 v14__u0__f32 = (f32)v14__u0
+	selp.f32 %f33, 0f3F800000, 0f00000000, %p18;
+	// f32 v15__u0__f32 = v13__u0__f32 & v14__u0__f32
+	and.pred %p19, %p17, %p18;
+	selp.f32 %f34, 0f3F800000, 0f00000000, %p19;
+	// bool v15__u0 = (bool)v15__u0__f32
+	// f32 v16__u0__f32 = bitwise_not(v14__u0__f32)
+	selp.f32 %f35, 0f00000000, 0f3F800000, %p18;
+	// bool v16__u0 = (bool)v16__u0__f32
+	setp.neu.ftz.f32 %p20, %f35, 0f00000000;
+	// f32 v16__u0__f32_1 = (f32)v16__u0
+	selp.f32 %f36, 0f3F800000, 0f00000000, %p20;
+	// f32 v17__u0__f32 = v13__u0__f32 & v16__u0__f32_1
+	and.pred %p21, %p17, %p20;
+	selp.f32 %f37, 0f3F800000, 0f00000000, %p21;
+	// bool v17__u0 = (bool)v17__u0__f32
+	// f32 v17__u0__f32_1 = (f32)v17__u0
+	// f32 v12__u0__f32 = (f32)v12__u0
+	selp.f32 %f38, 0f3F800000, 0f00000000, %p16;
+	// f32 v18__u0__f32 = v17__u0__f32_1 & v12__u0__f32
+	and.pred %p22, %p21, %p16;
+	selp.f32 %f39, 0f3F800000, 0f00000000, %p22;
+	// bool v18__u0 = (bool)v18__u0__f32
+	// f32 v15__u0__f32_1 = (f32)v15__u0
+	// f32 in10__u0__f32 = (f32)in10__u0
+	cvt.rn.f32.s64 %f40, %rd41;
+	// f32 in4__f32 = (f32)in4
+	cvt.rn.f32.s64 %f41, %rd24;
+	// f32 v20__u0__f32 = where(v15__u0__f32_1, in10__u0__f32, in4__f32)
+	selp.f32 %f42, %f40, %f41, %p19;
+	// i64 v20__u0 = (i64)v20__u0__f32
+	cvt.rzi.ftz.s64.f32 %rd42, %f42;
+	// f32 v18__u0__f32_1 = (f32)v18__u0
+	// f32 v11__u0__f32 = (f32)v11__u0
+	cvt.rn.f32.s64 %f43, %rd36;
+	// f32 in3__f32 = (f32)in3
+	cvt.rn.f32.s64 %f44, %rd23;
+	// f32 v19__u0__f32 = where(v18__u0__f32_1, v11__u0__f32, in3__f32)
+	selp.f32 %f45, %f43, %f44, %p22;
+	// i64 v19__u0 = (i64)v19__u0__f32
+	cvt.rzi.ftz.s64.f32 %rd43, %f45;
+	// bool buf1[a0_co] = v17__u0
+	selp.s32 %r32, 1, 0, %p21;
+	cvt.s64.s32 %rd44, %r0;
+	add.s64 %rd45, %rd8, %rd44;
+	st.global.u8 [%rd45], %r32;
+	// bool buf2[a0_co] = v18__u0
+	selp.s32 %r33, 1, 0, %p22;
+	add.s64 %rd46, %rd9, %rd44;
+	st.global.u8 [%rd46], %r33;
+	// i64 buf10[a0_co] = v11__u0
+	add.s64 %rd47, %rd12, %rd39;
+	st.global.s64 [%rd47], %rd36;
+	// i64 buf8[a0_co] = v20__u0
+	add.s64 %rd48, %rd11, %rd39;
+	st.global.s64 [%rd48], %rd42;
+	// if ((int)v19__u0 < 0 ? (int)v19__u0 + 129 : (int)v19__u0) < 129:
+	cvt.u32.u64 %r34, %rd43;
+	setp.lt.s32 %p23, %r34, 0;
+	add.s32 %r35, %r34, 129;
+	selp.s32 %r36, %r35, %r34, %p23;
+	setp.lt.s32 %p24, %r36, 129;
+	@!%p24 bra L6;
+	// i64 in8__u0 = load buf12[a0_co]
+	add.s64 %rd49, %rd6, %rd39;
+	ld.global.nc.s64 %rd50, [%rd49];
+	// i64 buf11[(int)v19__u0 < 0 ? (int)v19__u0 + 129 : (int)v19__u0] = in8__u0
+	mul.wide.s32 %rd51, %r36, 8;
+	add.s64 %rd52, %rd13, %rd51;
+	st.global.s64 [%rd52], %rd50;
+L6:
+	// if a0_co + 128 < 129:
+	add.s32 %r37, %r0, 128;
+	setp.lt.s32 %p25, %r37, 129;
+	@!%p25 bra L7;
+	// for a2 in 0..129:
+	mov.f32 %f46, 0f00000000;
+	mov.u64 %rd53, 0;
+	mov.u32 %r38, 0;
+L8:
+	// i32 in6__u1 = load buf4[a2]
+	shl.b64 %rd54, %rd53, 2;
+	add.s64 %rd55, %rd2, %rd54;
+	ld.global.nc.s32 %r39, [%rd55];
+	// f32 in6__u1__f32 = (f32)in6__u1
+	cvt.rn.f32.s32 %f47, %r39;
+	// bool v5__u1 = 0.0 != in6__u1__f32
+	setp.neu.ftz.f32 %p26, 0f00000000, %f47;
+	// i64 in7__u1 = load buf9[a2]
+	shl.b64 %rd56, %rd53, 3;
+	add.s64 %rd57, %rd5, %rd56;
+	ld.global.nc.s64 %rd58, [%rd57];
+	// bool v6__u1 = in7__u1 < in4
+	setp.lt.s64 %p27, %rd58, %rd24;
+	// f32 v6__u1__f32 = (f32)v6__u1
+	selp.f32 %f48, 0f3F800000, 0f00000000, %p27;
+	// f32 v7__u1__f32 = bitwise_not(v6__u1__f32)
+	selp.f32 %f49, 0f00000000, 0f3F800000, %p27;
+	// bool v7__u1 = (bool)v7__u1__f32
+	setp.neu.ftz.f32 %p28, %f49, 0f00000000;
+	// f32 v5__u1__f32 = (f32)v5__u1
+	selp.f32 %f50, 0f3F800000, 0f00000000, %p26;
+	// f32 v7__u1__f32_1 = (f32)v7__u1
+	selp.f32 %f51, 0f3F800000, 0f00000000, %p28;
+	// f32 v8__u1__f32 = v5__u1__f32 & v7__u1__f32_1
+	and.pred %p29, %p26, %p28;
+	selp.f32 %f52, 0f3F800000, 0f00000000, %p29;
+	// bool v8__u1 = (bool)v8__u1__f32
+	// bool in5__u1 = load buf0[129 * a0_co + a2 + 16512]
+	mul.lo.s64 %rd59, %rd53, 1;
+	add.s64 %rd60, %rd32, %rd59;
+	ld.global.nc.u8 %r40, [%rd60+16512];
+	setp.ne.u32 %p30, %r40, 0;
+	// f32 v8__u1__f32_1 = (f32)v8__u1
+	// f32 in5__u1__f32 = (f32)in5__u1
+	selp.f32 %f53, 0f3F800000, 0f00000000, %p30;
+	// f32 v9__u1__f32 = v8__u1__f32_1 & in5__u1__f32
+	and.pred %p31, %p29, %p30;
+	selp.f32 %f54, 0f3F800000, 0f00000000, %p31;
+	// bool v9__u1 = (bool)v9__u1__f32
+	// i64 v10__u1 = (i64)v9__u1
+	selp.s64 %rd61, 1, 0, %p31;
+	// f32 v10__u1__f32 = (f32)v10__u1
+	// f32 acc1__u1 <- add(acc1__u1, v10__u1__f32) over a2
+	add.rn.ftz.f32 %f46, %f46, %f54;
+	add.s64 %rd53, %rd53, 1;
+	add.s32 %r38, %r38, 1;
+	setp.lt.s32 %p32, %r38, 129;
+	@%p32 bra L8;
+	// i64 v11__u1 = (i64)acc1__u1
+	cvt.rzi.ftz.s64.f32 %rd62, %f46;
+	// bool v12__u1 = v11__u1 < v4
+	setp.lt.s64 %p33, %rd62, %rd22;
+	// i32 in9__u1 = load buf4[a0_co + 128]
+	ld.global.nc.s32 %r41, [%rd38+512];
+	// f32 in9__u1__f32 = (f32)in9__u1
+	cvt.rn.f32.s32 %f55, %r41;
+	// bool v13__u1 = 0.0 != in9__u1__f32
+	setp.neu.ftz.f32 %p34, 0f00000000, %f55;
+	// i64 in10__u1 = load buf9[a0_co + 128]
+	ld.global.nc.s64 %rd63, [%rd40+1024];
+	// bool v14__u1 = in10__u1 < in4
+	setp.lt.s64 %p35, %rd63, %rd24;
+	// f32 v13__u1__f32 = (f32)v13__u1
+	selp.f32 %f56, 0f3F800000, 0f00000000, %p34;
+	// f32 v14__u1__f32 = (f32)v14__u1
+	selp.f32 %f57, 0f3F800000, 0f00000000, %p35;
+	// f32 v15__u1__f32 = v13__u1__f32 & v14__u1__f32
+	and.pred %p36, %p34, %p35;
+	selp.f32 %f58, 0f3F800000, 0f00000000, %p36;
+	// bool v15__u1 = (bool)v15__u1__f32
+	// f32 v16__u1__f32 = bitwise_not(v14__u1__f32)
+	selp.f32 %f59, 0f00000000, 0f3F800000, %p35;
+	// bool v16__u1 = (bool)v16__u1__f32
+	setp.neu.ftz.f32 %p37, %f59, 0f00000000;
+	// f32 v16__u1__f32_1 = (f32)v16__u1
+	selp.f32 %f60, 0f3F800000, 0f00000000, %p37;
+	// f32 v17__u1__f32 = v13__u1__f32 & v16__u1__f32_1
+	and.pred %p38, %p34, %p37;
+	selp.f32 %f61, 0f3F800000, 0f00000000, %p38;
+	// bool v17__u1 = (bool)v17__u1__f32
+	// f32 v17__u1__f32_1 = (f32)v17__u1
+	// f32 v12__u1__f32 = (f32)v12__u1
+	selp.f32 %f62, 0f3F800000, 0f00000000, %p33;
+	// f32 v18__u1__f32 = v17__u1__f32_1 & v12__u1__f32
+	and.pred %p39, %p38, %p33;
+	selp.f32 %f63, 0f3F800000, 0f00000000, %p39;
+	// bool v18__u1 = (bool)v18__u1__f32
+	// f32 v15__u1__f32_1 = (f32)v15__u1
+	// f32 in10__u1__f32 = (f32)in10__u1
+	cvt.rn.f32.s64 %f64, %rd63;
+	// f32 v20__u1__f32 = where(v15__u1__f32_1, in10__u1__f32, in4__f32)
+	selp.f32 %f65, %f64, %f41, %p36;
+	// i64 v20__u1 = (i64)v20__u1__f32
+	cvt.rzi.ftz.s64.f32 %rd64, %f65;
+	// f32 v18__u1__f32_1 = (f32)v18__u1
+	// f32 v11__u1__f32 = (f32)v11__u1
+	cvt.rn.f32.s64 %f66, %rd62;
+	// f32 v19__u1__f32 = where(v18__u1__f32_1, v11__u1__f32, in3__f32)
+	selp.f32 %f67, %f66, %f44, %p39;
+	// i64 v19__u1 = (i64)v19__u1__f32
+	cvt.rzi.ftz.s64.f32 %rd65, %f67;
+	// bool buf1[a0_co + 128] = v17__u1
+	selp.s32 %r42, 1, 0, %p38;
+	st.global.u8 [%rd45+128], %r42;
+	// bool buf2[a0_co + 128] = v18__u1
+	selp.s32 %r43, 1, 0, %p39;
+	st.global.u8 [%rd46+128], %r43;
+	// i64 buf10[a0_co + 128] = v11__u1
+	st.global.s64 [%rd47+1024], %rd62;
+	// i64 buf8[a0_co + 128] = v20__u1
+	st.global.s64 [%rd48+1024], %rd64;
+	// if ((int)v19__u1 < 0 ? (int)v19__u1 + 129 : (int)v19__u1) < 129:
+	cvt.u32.u64 %r44, %rd65;
+	setp.lt.s32 %p40, %r44, 0;
+	add.s32 %r45, %r44, 129;
+	selp.s32 %r46, %r45, %r44, %p40;
+	setp.lt.s32 %p41, %r46, 129;
+	@!%p41 bra L9;
+	// i64 in8__u1 = load buf12[a0_co + 128]
+	add.s64 %rd66, %rd6, %rd39;
+	ld.global.nc.s64 %rd67, [%rd66+1024];
+	// i64 buf11[(int)v19__u1 < 0 ? (int)v19__u1 + 129 : (int)v19__u1] = in8__u1
+	mul.wide.s32 %rd68, %r46, 8;
+	add.s64 %rd69, %rd13, %rd68;
+	st.global.s64 [%rd69], %rd67;
+L9:
+L7:
+	// i64 buf7[0] = v4
+	st.global.s64 [%rd10], %rd22;
+	ret;
+}

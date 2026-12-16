@@ -1,0 +1,83 @@
+{
+  "device": "cpu",
+  "inputs": "synthetic float32",
+  "compiler_wheel": "0.3.27",
+  "torch": "2.12.1+cpu",
+  "serving_revision": "c35a9fd46bf107de282c89e684ab035a90ca1cd6",
+  "runner_sha256": "2193337703d170bb774186910b16064cec4cdf41d25f81da7f32c3b9ceb9df7b",
+  "decode_order_matches": true,
+  "routed_combine": [
+    {
+      "shift": 0,
+      "layer": 0,
+      "rows": 1,
+      "max_abs_error": 0.0
+    },
+    {
+      "shift": 0,
+      "layer": 0,
+      "rows": 7,
+      "max_abs_error": 0.0
+    },
+    {
+      "shift": 0,
+      "layer": 0,
+      "rows": 48,
+      "max_abs_error": 0.0
+    },
+    {
+      "shift": 0,
+      "layer": 1,
+      "rows": 1,
+      "max_abs_error": 0.0
+    },
+    {
+      "shift": 0,
+      "layer": 1,
+      "rows": 7,
+      "max_abs_error": 0.0
+    },
+    {
+      "shift": 0,
+      "layer": 1,
+      "rows": 48,
+      "max_abs_error": 0.0
+    },
+    {
+      "shift": 32,
+      "layer": 0,
+      "rows": 1,
+      "max_abs_error": 0.0
+    },
+    {
+      "shift": 32,
+      "layer": 0,
+      "rows": 7,
+      "max_abs_error": 0.0
+    },
+    {
+      "shift": 32,
+      "layer": 0,
+      "rows": 48,
+      "max_abs_error": 0.0
+    },
+    {
+      "shift": 32,
+      "layer": 1,
+      "rows": 1,
+      "max_abs_error": 0.0
+    },
+    {
+      "shift": 32,
+      "layer": 1,
+      "rows": 7,
+      "max_abs_error": 0.0
+    },
+    {
+      "shift": 32,
+      "layer": 1,
+      "rows": 48,
+      "max_abs_error": 0.0
+    }
+  ]
+}

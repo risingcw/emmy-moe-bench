@@ -1,0 +1,122 @@
+.version 7.8
+.target sm_89
+.address_size 64
+
+.visible .entry k_75e90330c820(
+	.param .u64 .ptr .align 16 k_75e90330c820_param_0,
+	.param .u64 .ptr .align 16 k_75e90330c820_param_1,
+	.param .u64 .ptr .align 16 k_75e90330c820_param_2,
+	.param .u64 .ptr .align 16 k_75e90330c820_param_3,
+	.param .u64 .ptr .align 16 k_75e90330c820_param_4,
+	.param .u64 .ptr .align 16 k_75e90330c820_param_5,
+	.param .u64 .ptr .align 16 k_75e90330c820_param_6,
+	.param .u64 .ptr .align 16 k_75e90330c820_param_7,
+	.param .u64 .ptr .align 16 k_75e90330c820_param_8
+)
+.maxntid 256, 1, 1
+.minnctapersm 1
+{
+	.reg .pred %p<8>;
+	.reg .b32 %r<11>;
+	.reg .b64 %rd<30>;
+	.reg .f32 %f<9>;
+	ld.param.u64 %rd0, [k_75e90330c820_param_0];
+	ld.param.u64 %rd1, [k_75e90330c820_param_1];
+	ld.param.u64 %rd2, [k_75e90330c820_param_2];
+	ld.param.u64 %rd3, [k_75e90330c820_param_3];
+	ld.param.u64 %rd4, [k_75e90330c820_param_4];
+	ld.param.u64 %rd5, [k_75e90330c820_param_5];
+	ld.param.u64 %rd6, [k_75e90330c820_param_6];
+	ld.param.u64 %rd7, [k_75e90330c820_param_7];
+	ld.param.u64 %rd8, [k_75e90330c820_param_8];
+	// Grid(axes=(), decode=(), block_threads=256):
+	// for a0 in 0..129:
+	mov.f32 %f0, 0f00000000;
+	mov.u64 %rd9, 0;
+	mov.u32 %r0, 0;
+L1:
+	// bool in0 = load buf0[a0]
+	mul.lo.s64 %rd10, %rd9, 1;
+	add.s64 %rd11, %rd0, %rd10;
+	ld.global.nc.u8 %r1, [%rd11];
+	setp.ne.u32 %p0, %r1, 0;
+	// i64 v0 = (i64)in0
+	selp.s64 %rd12, 1, 0, %p0;
+	// f32 v0__f32 = (f32)v0
+	selp.f32 %f1, 0f3F800000, 0f00000000, %p0;
+	// f32 acc0 <- add(acc0, v0__f32) over a0
+	add.rn.ftz.f32 %f0, %f0, %f1;
+	add.s64 %rd9, %rd9, 1;
+	add.s32 %r0, %r0, 1;
+	setp.lt.s32 %p1, %r0, 129;
+	@%p1 bra L1;
+	// i64 v1 = (i64)acc0
+	cvt.rzi.ftz.s64.f32 %rd13, %f0;
+	// i64 in1 = load buf2[0]
+	ld.global.nc.s64 %rd14, [%rd2];
+	// i64 in2 = load buf7[0]
+	ld.global.nc.s64 %rd15, [%rd6];
+	// i64 v2 = in1 + in2
+	add.s64 %rd16, %rd14, %rd15;
+	// i64 in3 = load buf1[0]
+	ld.global.nc.s64 %rd17, [%rd1];
+	// f32 in3__f32 = (f32)in3
+	cvt.rn.f32.s64 %f2, %rd17;
+	// f32 v1__f32 = (f32)v1
+	cvt.rn.f32.s64 %f3, %rd13;
+	// f32 v3__f32 = minimum(in3__f32, v1__f32)
+	min.ftz.f32 %f4, %f2, %f3;
+	// i64 v3 = (i64)v3__f32
+	cvt.rzi.ftz.s64.f32 %rd18, %f4;
+	// f32 v2__f32 = (f32)v2
+	cvt.rn.f32.s64 %f5, %rd16;
+	// for a1 in thread_idx.x..8 step block_dim.x:
+	mov.u32 %r2, %tid.x;
+	mov.u32 %r3, %ntid.x;
+	mov.u32 %r4, %r2;
+	setp.ge.s32 %p2, %r4, 8;
+	@%p2 bra L2;
+L3:
+	// i64 in4 = load buf5[a1]
+	mul.wide.s32 %rd19, %r4, 8;
+	add.s64 %rd20, %rd4, %rd19;
+	ld.global.nc.s64 %rd21, [%rd20];
+	// bool v4 = in4 < v3
+	setp.lt.s64 %p3, %rd21, %rd18;
+	// i64 in5 = load buf3[a1]
+	add.s64 %rd22, %rd3, %rd19;
+	ld.global.nc.s64 %rd23, [%rd22];
+	// i64 in6 = load buf6[(int)in5 < 0 ? (int)in5 + 9 : (int)in5]
+	cvt.u32.u64 %r5, %rd23;
+	setp.lt.s32 %p4, %r5, 0;
+	add.s32 %r6, %r5, 9;
+	selp.s32 %r7, %r6, %r5, %p4;
+	mul.wide.s32 %rd24, %r7, 8;
+	add.s64 %rd25, %rd5, %rd24;
+	ld.global.nc.s64 %rd26, [%rd25];
+	// f32 v4__f32 = (f32)v4
+	selp.f32 %f6, 0f3F800000, 0f00000000, %p3;
+	// f32 in6__f32 = (f32)in6
+	cvt.rn.f32.s64 %f7, %rd26;
+	// f32 v5__f32 = where(v4__f32, in6__f32, v2__f32)
+	selp.f32 %f8, %f7, %f5, %p3;
+	// i64 v5 = (i64)v5__f32
+	cvt.rzi.ftz.s64.f32 %rd27, %f8;
+	// if ((int)in4 < 0 ? (int)in4 + 8 : (int)in4) < 8:
+	cvt.u32.u64 %r8, %rd21;
+	setp.lt.s32 %p5, %r8, 0;
+	add.s32 %r9, %r8, 8;
+	selp.s32 %r10, %r9, %r8, %p5;
+	setp.lt.s32 %p6, %r10, 8;
+	@!%p6 bra L4;
+	// i64 buf4[(int)in4 < 0 ? (int)in4 + 8 : (int)in4] = v5
+	mul.wide.s32 %rd28, %r10, 8;
+	add.s64 %rd29, %rd8, %rd28;
+	st.global.s64 [%rd29], %rd27;
+L4:
+	add.s32 %r4, %r4, %r3;
+	setp.lt.s32 %p7, %r4, 8;
+	@%p7 bra L3;
+L2:
+	ret;
+}

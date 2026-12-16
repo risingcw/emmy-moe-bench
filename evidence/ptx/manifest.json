@@ -1,0 +1,79 @@
+{
+  "program": "emmy.compiler.backend.paging.PagingProgram",
+  "shape": {
+    "pages": 128,
+    "slots": 8,
+    "max_moves": 8
+  },
+  "execution": "offline cross-compilation only",
+  "emmy_ml": "0.3.27",
+  "torch": "2.12.1+cpu",
+  "python": "3.12.16",
+  "ptxas": "Build cuda_12.9.r12.9/compiler.36037853_0",
+  "targets": {
+    "sm_89": [
+      {
+        "file": "decide-0.ptx",
+        "entry": "k_37af11ad2be6",
+        "sha256": "83a0b446f9e5613a05d77547d9e9008b376e2d945f732bfeb6ce8d724e0e2d3c",
+        "cubin_bytes": 12192
+      },
+      {
+        "file": "decide-1.ptx",
+        "entry": "k_5149d222b5c7",
+        "sha256": "ca129c71d0697028cf4daeff7d0a00198131ab9876d866ab9a46bc1188ce504e",
+        "cubin_bytes": 7592
+      },
+      {
+        "file": "decide-2.ptx",
+        "entry": "k_97d71333b3b3",
+        "sha256": "6ce2c846acf7e17a91ee25939229186466c81083c7d280fdb35b3f25969bfd30",
+        "cubin_bytes": 2984
+      },
+      {
+        "file": "decide-3.ptx",
+        "entry": "k_75e90330c820",
+        "sha256": "f155ddd8b5979679a714269bd0840c5e89f50dc10addbbdf50711fdd0f8575f5",
+        "cubin_bytes": 11816
+      },
+      {
+        "file": "decide-4.ptx",
+        "entry": "k_100a2e0ec8e9",
+        "sha256": "ca2283b34d334789b28acefee4d888847d06dac58822d8abc4553563993e5226",
+        "cubin_bytes": 3624
+      }
+    ],
+    "sm_120": [
+      {
+        "file": "decide-0.ptx",
+        "entry": "k_37af11ad2be6",
+        "sha256": "a07a21c2fbad22a93a380d5f7ae7d87ee68d20281c85965ce8bd51924990487e",
+        "cubin_bytes": 16904
+      },
+      {
+        "file": "decide-1.ptx",
+        "entry": "k_5149d222b5c7",
+        "sha256": "b0a98de15fecae1362604e8b2580702bfedca34ef73aa08af94136bef5cebdc5",
+        "cubin_bytes": 11888
+      },
+      {
+        "file": "decide-2.ptx",
+        "entry": "k_97d71333b3b3",
+        "sha256": "15918f8ab4257b9ad305229abef1d5a7bd93c219f749203ccda627db6fe539c9",
+        "cubin_bytes": 5648
+      },
+      {
+        "file": "decide-3.ptx",
+        "entry": "k_75e90330c820",
+        "sha256": "db2cf810fc57d3c3894a3e5f132c9e62961b8db469c6a5e52da8ee3bbbb6c372",
+        "cubin_bytes": 15032
+      },
+      {
+        "file": "decide-4.ptx",
+        "entry": "k_100a2e0ec8e9",
+        "sha256": "d8af7a8fe052996c6d1f2f6a57890409488f5df219bb71591a3fed685e703dba",
+        "cubin_bytes": 7112
+      }
+    ]
+  }
+}

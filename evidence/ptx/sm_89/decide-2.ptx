@@ -1,0 +1,50 @@
+.version 7.8
+.target sm_89
+.address_size 64
+
+.visible .entry k_97d71333b3b3(
+	.param .u64 .ptr .align 16 k_97d71333b3b3_param_0,
+	.param .u64 .ptr .align 16 k_97d71333b3b3_param_1,
+	.param .u64 .ptr .align 16 k_97d71333b3b3_param_2,
+	.param .u64 .ptr .align 16 k_97d71333b3b3_param_3
+)
+.maxntid 256, 1, 1
+.minnctapersm 1
+{
+	.reg .pred %p<3>;
+	.reg .b32 %r<6>;
+	.reg .b64 %rd<12>;
+	ld.param.u64 %rd0, [k_97d71333b3b3_param_0];
+	ld.param.u64 %rd1, [k_97d71333b3b3_param_1];
+	ld.param.u64 %rd2, [k_97d71333b3b3_param_2];
+	ld.param.u64 %rd3, [k_97d71333b3b3_param_3];
+	// Grid(axes=(a0 in 0..8), decode=(thread_idx.x), block_threads=256):
+	mov.u32 %r0, %tid.x;
+	// if thread_idx.x < 8:
+	setp.lt.s32 %p0, %r0, 8;
+	@!%p0 bra L1;
+	// i64 in0 = load buf2[a0]
+	mul.wide.s32 %rd4, %r0, 8;
+	add.s64 %rd5, %rd1, %rd4;
+	ld.global.nc.s64 %rd6, [%rd5];
+	// if ((int)in0 < 0 ? (int)in0 + 8 : (int)in0) < 8:
+	cvt.u32.u64 %r1, %rd6;
+	setp.lt.s32 %p1, %r1, 0;
+	add.s32 %r2, %r1, 8;
+	selp.s32 %r3, %r2, %r1, %p1;
+	setp.lt.s32 %p2, %r3, 8;
+	@!%p2 bra L2;
+	// i64 in1 = load buf0[(int)in0 < 0 ? (int)in0 + 129 : (int)in0]
+	add.s32 %r4, %r1, 129;
+	selp.s32 %r5, %r4, %r1, %p1;
+	mul.wide.s32 %rd7, %r5, 8;
+	add.s64 %rd8, %rd0, %rd7;
+	ld.global.nc.s64 %rd9, [%rd8];
+	// i64 buf1[(int)in0 < 0 ? (int)in0 + 8 : (int)in0] = in1
+	mul.wide.s32 %rd10, %r3, 8;
+	add.s64 %rd11, %rd3, %rd10;
+	st.global.s64 [%rd11], %rd9;
+L2:
+L1:
+	ret;
+}

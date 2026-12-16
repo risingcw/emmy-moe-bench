@@ -1,0 +1,594 @@
+.version 8.7
+.target sm_120
+.address_size 64
+
+.visible .entry k_5149d222b5c7(
+	.param .u64 .ptr .align 16 k_5149d222b5c7_param_0,
+	.param .u64 .ptr .align 16 k_5149d222b5c7_param_1,
+	.param .u64 .ptr .align 16 k_5149d222b5c7_param_2,
+	.param .u64 .ptr .align 16 k_5149d222b5c7_param_3,
+	.param .u64 .ptr .align 16 k_5149d222b5c7_param_4,
+	.param .u64 .ptr .align 16 k_5149d222b5c7_param_5,
+	.param .u64 .ptr .align 16 k_5149d222b5c7_param_6,
+	.param .u64 .ptr .align 16 k_5149d222b5c7_param_7,
+	.param .u64 .ptr .align 16 k_5149d222b5c7_param_8,
+	.param .u64 .ptr .align 16 k_5149d222b5c7_param_9,
+	.param .u64 .ptr .align 16 k_5149d222b5c7_param_10
+)
+.maxntid 256, 1, 1
+.minnctapersm 1
+{
+	.reg .pred %p<52>;
+	.reg .b32 %r<54>;
+	.reg .b64 %rd<127>;
+	.reg .f32 %f<80>;
+	griddepcontrol.wait;
+	ld.param.u64 %rd0, [k_5149d222b5c7_param_0];
+	ld.param.u64 %rd1, [k_5149d222b5c7_param_1];
+	ld.param.u64 %rd2, [k_5149d222b5c7_param_2];
+	ld.param.u64 %rd3, [k_5149d222b5c7_param_3];
+	ld.param.u64 %rd4, [k_5149d222b5c7_param_4];
+	ld.param.u64 %rd5, [k_5149d222b5c7_param_5];
+	ld.param.u64 %rd6, [k_5149d222b5c7_param_6];
+	ld.param.u64 %rd7, [k_5149d222b5c7_param_7];
+	ld.param.u64 %rd8, [k_5149d222b5c7_param_8];
+	ld.param.u64 %rd9, [k_5149d222b5c7_param_9];
+	ld.param.u64 %rd10, [k_5149d222b5c7_param_10];
+	// Grid(axes=(a0 in 0..9), decode=(thread_idx.x), block_threads=256):
+	mov.u32 %r0, %tid.x;
+	// if thread_idx.x < 9:
+	setp.lt.s32 %p0, %r0, 9;
+	@!%p0 bra L1;
+	// i64 in0 = load buf2[0]
+	ld.global.nc.s64 %rd11, [%rd2];
+	// i64 in3 = load buf10[0]
+	ld.global.nc.s64 %rd12, [%rd9];
+	// i64 v0 = in0 + in3
+	add.s64 %rd13, %rd11, %rd12;
+	// i64 in1 = load buf3[0]
+	ld.global.nc.s64 %rd14, [%rd3];
+	// i64 v1 = in1 * v0
+	mul.lo.s64 %rd15, %rd14, %rd13;
+	// i64 in2 = load buf4[0]
+	ld.global.nc.s64 %rd16, [%rd4];
+	// i64 in4 = load buf9[0]
+	ld.global.nc.s64 %rd17, [%rd8];
+	// i64 v2 = in2 + in4
+	add.s64 %rd18, %rd16, %rd17;
+	// i64 in5 = load buf7[a0]
+	mul.wide.s32 %rd19, %r0, 8;
+	add.s64 %rd20, %rd7, %rd19;
+	ld.global.nc.s64 %rd21, [%rd20];
+	// i64 v3 = in5 * v2
+	mul.lo.s64 %rd22, %rd21, %rd18;
+	// i64 in6 = load buf6[a0]
+	add.s64 %rd23, %rd6, %rd19;
+	ld.global.nc.s64 %rd24, [%rd23];
+	// i64 v4 = in6 + v3
+	add.s64 %rd25, %rd24, %rd22;
+	// i64 v5 = in6 + v1
+	add.s64 %rd26, %rd24, %rd15;
+	// i64 in8 = load buf5[a0]
+	add.s64 %rd27, %rd5, %rd19;
+	ld.global.nc.s64 %rd28, [%rd27];
+	// i32 in9 = load buf1[(int)in8 < 0 ? (int)in8 + 129 : (int)in8]
+	cvt.u32.u64 %r1, %rd28;
+	setp.lt.s32 %p1, %r1, 0;
+	add.s32 %r2, %r1, 129;
+	selp.s32 %r3, %r2, %r1, %p1;
+	mul.wide.s32 %rd29, %r3, 4;
+	add.s64 %rd30, %rd1, %rd29;
+	ld.global.nc.s32 %r4, [%rd30];
+	// f32 in9__f32 = (f32)in9
+	cvt.rn.f32.s32 %f0, %r4;
+	// bool v6 = 0.0 != in9__f32
+	setp.neu.ftz.f32 %p2, 0f00000000, %f0;
+	// bool in7 = load buf0[a0]
+	cvt.s64.s32 %rd31, %r0;
+	add.s64 %rd32, %rd0, %rd31;
+	ld.global.nc.u8 %r5, [%rd32];
+	setp.ne.u32 %p3, %r5, 0;
+	// f32 v6__f32 = (f32)v6
+	selp.f32 %f1, 0f3F800000, 0f00000000, %p2;
+	// f32 in7__f32 = (f32)in7
+	selp.f32 %f2, 0f3F800000, 0f00000000, %p3;
+	// f32 v7__f32 = v6__f32 | in7__f32
+	or.pred %p4, %p2, %p3;
+	selp.f32 %f3, 0f3F800000, 0f00000000, %p4;
+	// bool v7 = (bool)v7__f32
+	// f32 v7__f32_1 = (f32)v7
+	// f32 v5__f32 = (f32)v5
+	cvt.rn.f32.s64 %f4, %rd26;
+	// f32 v4__f32 = (f32)v4
+	cvt.rn.f32.s64 %f5, %rd25;
+	// f32 v8__f32 = where(v7__f32_1, v5__f32, v4__f32)
+	selp.f32 %f6, %f4, %f5, %p4;
+	// i64 v8 = (i64)v8__f32
+	cvt.rzi.ftz.s64.f32 %rd33, %f6;
+	// init f32 acc0 = 0
+	mov.f32 %f7, 0f00000000;
+	// i64 in10__u0 = load buf7[0]
+	ld.global.nc.s64 %rd34, [%rd7];
+	// i64 v9__u0 = in10__u0 * v2
+	mul.lo.s64 %rd35, %rd34, %rd18;
+	// i64 in11__u0 = load buf6[0]
+	ld.global.nc.s64 %rd36, [%rd6];
+	// i64 v10__u0 = in11__u0 + v9__u0
+	add.s64 %rd37, %rd36, %rd35;
+	// i64 v11__u0 = in11__u0 + v1
+	add.s64 %rd38, %rd36, %rd15;
+	// i64 in13__u0 = load buf5[0]
+	ld.global.nc.s64 %rd39, [%rd5];
+	// i32 in14__u0 = load buf1[(int)in13__u0 < 0 ? (int)in13__u0 + 129 : (int)in13__u0]
+	cvt.u32.u64 %r6, %rd39;
+	setp.lt.s32 %p5, %r6, 0;
+	add.s32 %r7, %r6, 129;
+	selp.s32 %r8, %r7, %r6, %p5;
+	mul.wide.s32 %rd40, %r8, 4;
+	add.s64 %rd41, %rd1, %rd40;
+	ld.global.nc.s32 %r9, [%rd41];
+	// f32 in14__u0__f32 = (f32)in14__u0
+	cvt.rn.f32.s32 %f8, %r9;
+	// bool v12__u0 = 0.0 != in14__u0__f32
+	setp.neu.ftz.f32 %p6, 0f00000000, %f8;
+	// bool in12__u0 = load buf0[0]
+	ld.global.nc.u8 %r10, [%rd0];
+	setp.ne.u32 %p7, %r10, 0;
+	// f32 v12__u0__f32 = (f32)v12__u0
+	selp.f32 %f9, 0f3F800000, 0f00000000, %p6;
+	// f32 in12__u0__f32 = (f32)in12__u0
+	selp.f32 %f10, 0f3F800000, 0f00000000, %p7;
+	// f32 v13__u0__f32 = v12__u0__f32 | in12__u0__f32
+	or.pred %p8, %p6, %p7;
+	selp.f32 %f11, 0f3F800000, 0f00000000, %p8;
+	// bool v13__u0 = (bool)v13__u0__f32
+	// f32 v13__u0__f32_1 = (f32)v13__u0
+	// f32 v11__u0__f32 = (f32)v11__u0
+	cvt.rn.f32.s64 %f12, %rd38;
+	// f32 v10__u0__f32 = (f32)v10__u0
+	cvt.rn.f32.s64 %f13, %rd37;
+	// f32 v14__u0__f32 = where(v13__u0__f32_1, v11__u0__f32, v10__u0__f32)
+	selp.f32 %f14, %f12, %f13, %p8;
+	// i64 v14__u0 = (i64)v14__u0__f32
+	cvt.rzi.ftz.s64.f32 %rd42, %f14;
+	// bool v15__u0 = v14__u0 < v8
+	setp.lt.s64 %p9, %rd42, %rd33;
+	// i64 v16__u0 = (i64)v15__u0
+	selp.s64 %rd43, 1, 0, %p9;
+	// f32 v16__u0__f32 = (f32)v16__u0
+	selp.f32 %f15, 0f3F800000, 0f00000000, %p9;
+	// f32 acc0 <- add(acc0, v16__u0__f32)
+	add.rn.ftz.f32 %f7, %f7, %f15;
+	// i64 in10__u1 = load buf7[1]
+	ld.global.nc.s64 %rd44, [%rd7+8];
+	// i64 v9__u1 = in10__u1 * v2
+	mul.lo.s64 %rd45, %rd44, %rd18;
+	// i64 in11__u1 = load buf6[1]
+	ld.global.nc.s64 %rd46, [%rd6+8];
+	// i64 v10__u1 = in11__u1 + v9__u1
+	add.s64 %rd47, %rd46, %rd45;
+	// i64 v11__u1 = in11__u1 + v1
+	add.s64 %rd48, %rd46, %rd15;
+	// i64 in13__u1 = load buf5[1]
+	ld.global.nc.s64 %rd49, [%rd5+8];
+	// i32 in14__u1 = load buf1[(int)in13__u1 < 0 ? (int)in13__u1 + 129 : (int)in13__u1]
+	cvt.u32.u64 %r11, %rd49;
+	setp.lt.s32 %p10, %r11, 0;
+	add.s32 %r12, %r11, 129;
+	selp.s32 %r13, %r12, %r11, %p10;
+	mul.wide.s32 %rd50, %r13, 4;
+	add.s64 %rd51, %rd1, %rd50;
+	ld.global.nc.s32 %r14, [%rd51];
+	// f32 in14__u1__f32 = (f32)in14__u1
+	cvt.rn.f32.s32 %f16, %r14;
+	// bool v12__u1 = 0.0 != in14__u1__f32
+	setp.neu.ftz.f32 %p11, 0f00000000, %f16;
+	// bool in12__u1 = load buf0[1]
+	ld.global.nc.u8 %r15, [%rd0+1];
+	setp.ne.u32 %p12, %r15, 0;
+	// f32 v12__u1__f32 = (f32)v12__u1
+	selp.f32 %f17, 0f3F800000, 0f00000000, %p11;
+	// f32 in12__u1__f32 = (f32)in12__u1
+	selp.f32 %f18, 0f3F800000, 0f00000000, %p12;
+	// f32 v13__u1__f32 = v12__u1__f32 | in12__u1__f32
+	or.pred %p13, %p11, %p12;
+	selp.f32 %f19, 0f3F800000, 0f00000000, %p13;
+	// bool v13__u1 = (bool)v13__u1__f32
+	// f32 v13__u1__f32_1 = (f32)v13__u1
+	// f32 v11__u1__f32 = (f32)v11__u1
+	cvt.rn.f32.s64 %f20, %rd48;
+	// f32 v10__u1__f32 = (f32)v10__u1
+	cvt.rn.f32.s64 %f21, %rd47;
+	// f32 v14__u1__f32 = where(v13__u1__f32_1, v11__u1__f32, v10__u1__f32)
+	selp.f32 %f22, %f20, %f21, %p13;
+	// i64 v14__u1 = (i64)v14__u1__f32
+	cvt.rzi.ftz.s64.f32 %rd52, %f22;
+	// bool v15__u1 = v14__u1 < v8
+	setp.lt.s64 %p14, %rd52, %rd33;
+	// i64 v16__u1 = (i64)v15__u1
+	selp.s64 %rd53, 1, 0, %p14;
+	// f32 v16__u1__f32 = (f32)v16__u1
+	selp.f32 %f23, 0f3F800000, 0f00000000, %p14;
+	// f32 acc0 <- add(acc0, v16__u1__f32)
+	add.rn.ftz.f32 %f7, %f7, %f23;
+	// i64 in10__u2 = load buf7[2]
+	ld.global.nc.s64 %rd54, [%rd7+16];
+	// i64 v9__u2 = in10__u2 * v2
+	mul.lo.s64 %rd55, %rd54, %rd18;
+	// i64 in11__u2 = load buf6[2]
+	ld.global.nc.s64 %rd56, [%rd6+16];
+	// i64 v10__u2 = in11__u2 + v9__u2
+	add.s64 %rd57, %rd56, %rd55;
+	// i64 v11__u2 = in11__u2 + v1
+	add.s64 %rd58, %rd56, %rd15;
+	// i64 in13__u2 = load buf5[2]
+	ld.global.nc.s64 %rd59, [%rd5+16];
+	// i32 in14__u2 = load buf1[(int)in13__u2 < 0 ? (int)in13__u2 + 129 : (int)in13__u2]
+	cvt.u32.u64 %r16, %rd59;
+	setp.lt.s32 %p15, %r16, 0;
+	add.s32 %r17, %r16, 129;
+	selp.s32 %r18, %r17, %r16, %p15;
+	mul.wide.s32 %rd60, %r18, 4;
+	add.s64 %rd61, %rd1, %rd60;
+	ld.global.nc.s32 %r19, [%rd61];
+	// f32 in14__u2__f32 = (f32)in14__u2
+	cvt.rn.f32.s32 %f24, %r19;
+	// bool v12__u2 = 0.0 != in14__u2__f32
+	setp.neu.ftz.f32 %p16, 0f00000000, %f24;
+	// bool in12__u2 = load buf0[2]
+	ld.global.nc.u8 %r20, [%rd0+2];
+	setp.ne.u32 %p17, %r20, 0;
+	// f32 v12__u2__f32 = (f32)v12__u2
+	selp.f32 %f25, 0f3F800000, 0f00000000, %p16;
+	// f32 in12__u2__f32 = (f32)in12__u2
+	selp.f32 %f26, 0f3F800000, 0f00000000, %p17;
+	// f32 v13__u2__f32 = v12__u2__f32 | in12__u2__f32
+	or.pred %p18, %p16, %p17;
+	selp.f32 %f27, 0f3F800000, 0f00000000, %p18;
+	// bool v13__u2 = (bool)v13__u2__f32
+	// f32 v13__u2__f32_1 = (f32)v13__u2
+	// f32 v11__u2__f32 = (f32)v11__u2
+	cvt.rn.f32.s64 %f28, %rd58;
+	// f32 v10__u2__f32 = (f32)v10__u2
+	cvt.rn.f32.s64 %f29, %rd57;
+	// f32 v14__u2__f32 = where(v13__u2__f32_1, v11__u2__f32, v10__u2__f32)
+	selp.f32 %f30, %f28, %f29, %p18;
+	// i64 v14__u2 = (i64)v14__u2__f32
+	cvt.rzi.ftz.s64.f32 %rd62, %f30;
+	// bool v15__u2 = v14__u2 < v8
+	setp.lt.s64 %p19, %rd62, %rd33;
+	// i64 v16__u2 = (i64)v15__u2
+	selp.s64 %rd63, 1, 0, %p19;
+	// f32 v16__u2__f32 = (f32)v16__u2
+	selp.f32 %f31, 0f3F800000, 0f00000000, %p19;
+	// f32 acc0 <- add(acc0, v16__u2__f32)
+	add.rn.ftz.f32 %f7, %f7, %f31;
+	// i64 in10__u3 = load buf7[3]
+	ld.global.nc.s64 %rd64, [%rd7+24];
+	// i64 v9__u3 = in10__u3 * v2
+	mul.lo.s64 %rd65, %rd64, %rd18;
+	// i64 in11__u3 = load buf6[3]
+	ld.global.nc.s64 %rd66, [%rd6+24];
+	// i64 v10__u3 = in11__u3 + v9__u3
+	add.s64 %rd67, %rd66, %rd65;
+	// i64 v11__u3 = in11__u3 + v1
+	add.s64 %rd68, %rd66, %rd15;
+	// i64 in13__u3 = load buf5[3]
+	ld.global.nc.s64 %rd69, [%rd5+24];
+	// i32 in14__u3 = load buf1[(int)in13__u3 < 0 ? (int)in13__u3 + 129 : (int)in13__u3]
+	cvt.u32.u64 %r21, %rd69;
+	setp.lt.s32 %p20, %r21, 0;
+	add.s32 %r22, %r21, 129;
+	selp.s32 %r23, %r22, %r21, %p20;
+	mul.wide.s32 %rd70, %r23, 4;
+	add.s64 %rd71, %rd1, %rd70;
+	ld.global.nc.s32 %r24, [%rd71];
+	// f32 in14__u3__f32 = (f32)in14__u3
+	cvt.rn.f32.s32 %f32, %r24;
+	// bool v12__u3 = 0.0 != in14__u3__f32
+	setp.neu.ftz.f32 %p21, 0f00000000, %f32;
+	// bool in12__u3 = load buf0[3]
+	ld.global.nc.u8 %r25, [%rd0+3];
+	setp.ne.u32 %p22, %r25, 0;
+	// f32 v12__u3__f32 = (f32)v12__u3
+	selp.f32 %f33, 0f3F800000, 0f00000000, %p21;
+	// f32 in12__u3__f32 = (f32)in12__u3
+	selp.f32 %f34, 0f3F800000, 0f00000000, %p22;
+	// f32 v13__u3__f32 = v12__u3__f32 | in12__u3__f32
+	or.pred %p23, %p21, %p22;
+	selp.f32 %f35, 0f3F800000, 0f00000000, %p23;
+	// bool v13__u3 = (bool)v13__u3__f32
+	// f32 v13__u3__f32_1 = (f32)v13__u3
+	// f32 v11__u3__f32 = (f32)v11__u3
+	cvt.rn.f32.s64 %f36, %rd68;
+	// f32 v10__u3__f32 = (f32)v10__u3
+	cvt.rn.f32.s64 %f37, %rd67;
+	// f32 v14__u3__f32 = where(v13__u3__f32_1, v11__u3__f32, v10__u3__f32)
+	selp.f32 %f38, %f36, %f37, %p23;
+	// i64 v14__u3 = (i64)v14__u3__f32
+	cvt.rzi.ftz.s64.f32 %rd72, %f38;
+	// bool v15__u3 = v14__u3 < v8
+	setp.lt.s64 %p24, %rd72, %rd33;
+	// i64 v16__u3 = (i64)v15__u3
+	selp.s64 %rd73, 1, 0, %p24;
+	// f32 v16__u3__f32 = (f32)v16__u3
+	selp.f32 %f39, 0f3F800000, 0f00000000, %p24;
+	// f32 acc0 <- add(acc0, v16__u3__f32)
+	add.rn.ftz.f32 %f7, %f7, %f39;
+	// i64 in10__u4 = load buf7[4]
+	ld.global.nc.s64 %rd74, [%rd7+32];
+	// i64 v9__u4 = in10__u4 * v2
+	mul.lo.s64 %rd75, %rd74, %rd18;
+	// i64 in11__u4 = load buf6[4]
+	ld.global.nc.s64 %rd76, [%rd6+32];
+	// i64 v10__u4 = in11__u4 + v9__u4
+	add.s64 %rd77, %rd76, %rd75;
+	// i64 v11__u4 = in11__u4 + v1
+	add.s64 %rd78, %rd76, %rd15;
+	// i64 in13__u4 = load buf5[4]
+	ld.global.nc.s64 %rd79, [%rd5+32];
+	// i32 in14__u4 = load buf1[(int)in13__u4 < 0 ? (int)in13__u4 + 129 : (int)in13__u4]
+	cvt.u32.u64 %r26, %rd79;
+	setp.lt.s32 %p25, %r26, 0;
+	add.s32 %r27, %r26, 129;
+	selp.s32 %r28, %r27, %r26, %p25;
+	mul.wide.s32 %rd80, %r28, 4;
+	add.s64 %rd81, %rd1, %rd80;
+	ld.global.nc.s32 %r29, [%rd81];
+	// f32 in14__u4__f32 = (f32)in14__u4
+	cvt.rn.f32.s32 %f40, %r29;
+	// bool v12__u4 = 0.0 != in14__u4__f32
+	setp.neu.ftz.f32 %p26, 0f00000000, %f40;
+	// bool in12__u4 = load buf0[4]
+	ld.global.nc.u8 %r30, [%rd0+4];
+	setp.ne.u32 %p27, %r30, 0;
+	// f32 v12__u4__f32 = (f32)v12__u4
+	selp.f32 %f41, 0f3F800000, 0f00000000, %p26;
+	// f32 in12__u4__f32 = (f32)in12__u4
+	selp.f32 %f42, 0f3F800000, 0f00000000, %p27;
+	// f32 v13__u4__f32 = v12__u4__f32 | in12__u4__f32
+	or.pred %p28, %p26, %p27;
+	selp.f32 %f43, 0f3F800000, 0f00000000, %p28;
+	// bool v13__u4 = (bool)v13__u4__f32
+	// f32 v13__u4__f32_1 = (f32)v13__u4
+	// f32 v11__u4__f32 = (f32)v11__u4
+	cvt.rn.f32.s64 %f44, %rd78;
+	// f32 v10__u4__f32 = (f32)v10__u4
+	cvt.rn.f32.s64 %f45, %rd77;
+	// f32 v14__u4__f32 = where(v13__u4__f32_1, v11__u4__f32, v10__u4__f32)
+	selp.f32 %f46, %f44, %f45, %p28;
+	// i64 v14__u4 = (i64)v14__u4__f32
+	cvt.rzi.ftz.s64.f32 %rd82, %f46;
+	// bool v15__u4 = v14__u4 < v8
+	setp.lt.s64 %p29, %rd82, %rd33;
+	// i64 v16__u4 = (i64)v15__u4
+	selp.s64 %rd83, 1, 0, %p29;
+	// f32 v16__u4__f32 = (f32)v16__u4
+	selp.f32 %f47, 0f3F800000, 0f00000000, %p29;
+	// f32 acc0 <- add(acc0, v16__u4__f32)
+	add.rn.ftz.f32 %f7, %f7, %f47;
+	// i64 in10__u5 = load buf7[5]
+	ld.global.nc.s64 %rd84, [%rd7+40];
+	// i64 v9__u5 = in10__u5 * v2
+	mul.lo.s64 %rd85, %rd84, %rd18;
+	// i64 in11__u5 = load buf6[5]
+	ld.global.nc.s64 %rd86, [%rd6+40];
+	// i64 v10__u5 = in11__u5 + v9__u5
+	add.s64 %rd87, %rd86, %rd85;
+	// i64 v11__u5 = in11__u5 + v1
+	add.s64 %rd88, %rd86, %rd15;
+	// i64 in13__u5 = load buf5[5]
+	ld.global.nc.s64 %rd89, [%rd5+40];
+	// i32 in14__u5 = load buf1[(int)in13__u5 < 0 ? (int)in13__u5 + 129 : (int)in13__u5]
+	cvt.u32.u64 %r31, %rd89;
+	setp.lt.s32 %p30, %r31, 0;
+	add.s32 %r32, %r31, 129;
+	selp.s32 %r33, %r32, %r31, %p30;
+	mul.wide.s32 %rd90, %r33, 4;
+	add.s64 %rd91, %rd1, %rd90;
+	ld.global.nc.s32 %r34, [%rd91];
+	// f32 in14__u5__f32 = (f32)in14__u5
+	cvt.rn.f32.s32 %f48, %r34;
+	// bool v12__u5 = 0.0 != in14__u5__f32
+	setp.neu.ftz.f32 %p31, 0f00000000, %f48;
+	// bool in12__u5 = load buf0[5]
+	ld.global.nc.u8 %r35, [%rd0+5];
+	setp.ne.u32 %p32, %r35, 0;
+	// f32 v12__u5__f32 = (f32)v12__u5
+	selp.f32 %f49, 0f3F800000, 0f00000000, %p31;
+	// f32 in12__u5__f32 = (f32)in12__u5
+	selp.f32 %f50, 0f3F800000, 0f00000000, %p32;
+	// f32 v13__u5__f32 = v12__u5__f32 | in12__u5__f32
+	or.pred %p33, %p31, %p32;
+	selp.f32 %f51, 0f3F800000, 0f00000000, %p33;
+	// bool v13__u5 = (bool)v13__u5__f32
+	// f32 v13__u5__f32_1 = (f32)v13__u5
+	// f32 v11__u5__f32 = (f32)v11__u5
+	cvt.rn.f32.s64 %f52, %rd88;
+	// f32 v10__u5__f32 = (f32)v10__u5
+	cvt.rn.f32.s64 %f53, %rd87;
+	// f32 v14__u5__f32 = where(v13__u5__f32_1, v11__u5__f32, v10__u5__f32)
+	selp.f32 %f54, %f52, %f53, %p33;
+	// i64 v14__u5 = (i64)v14__u5__f32
+	cvt.rzi.ftz.s64.f32 %rd92, %f54;
+	// bool v15__u5 = v14__u5 < v8
+	setp.lt.s64 %p34, %rd92, %rd33;
+	// i64 v16__u5 = (i64)v15__u5
+	selp.s64 %rd93, 1, 0, %p34;
+	// f32 v16__u5__f32 = (f32)v16__u5
+	selp.f32 %f55, 0f3F800000, 0f00000000, %p34;
+	// f32 acc0 <- add(acc0, v16__u5__f32)
+	add.rn.ftz.f32 %f7, %f7, %f55;
+	// i64 in10__u6 = load buf7[6]
+	ld.global.nc.s64 %rd94, [%rd7+48];
+	// i64 v9__u6 = in10__u6 * v2
+	mul.lo.s64 %rd95, %rd94, %rd18;
+	// i64 in11__u6 = load buf6[6]
+	ld.global.nc.s64 %rd96, [%rd6+48];
+	// i64 v10__u6 = in11__u6 + v9__u6
+	add.s64 %rd97, %rd96, %rd95;
+	// i64 v11__u6 = in11__u6 + v1
+	add.s64 %rd98, %rd96, %rd15;
+	// i64 in13__u6 = load buf5[6]
+	ld.global.nc.s64 %rd99, [%rd5+48];
+	// i32 in14__u6 = load buf1[(int)in13__u6 < 0 ? (int)in13__u6 + 129 : (int)in13__u6]
+	cvt.u32.u64 %r36, %rd99;
+	setp.lt.s32 %p35, %r36, 0;
+	add.s32 %r37, %r36, 129;
+	selp.s32 %r38, %r37, %r36, %p35;
+	mul.wide.s32 %rd100, %r38, 4;
+	add.s64 %rd101, %rd1, %rd100;
+	ld.global.nc.s32 %r39, [%rd101];
+	// f32 in14__u6__f32 = (f32)in14__u6
+	cvt.rn.f32.s32 %f56, %r39;
+	// bool v12__u6 = 0.0 != in14__u6__f32
+	setp.neu.ftz.f32 %p36, 0f00000000, %f56;
+	// bool in12__u6 = load buf0[6]
+	ld.global.nc.u8 %r40, [%rd0+6];
+	setp.ne.u32 %p37, %r40, 0;
+	// f32 v12__u6__f32 = (f32)v12__u6
+	selp.f32 %f57, 0f3F800000, 0f00000000, %p36;
+	// f32 in12__u6__f32 = (f32)in12__u6
+	selp.f32 %f58, 0f3F800000, 0f00000000, %p37;
+	// f32 v13__u6__f32 = v12__u6__f32 | in12__u6__f32
+	or.pred %p38, %p36, %p37;
+	selp.f32 %f59, 0f3F800000, 0f00000000, %p38;
+	// bool v13__u6 = (bool)v13__u6__f32
+	// f32 v13__u6__f32_1 = (f32)v13__u6
+	// f32 v11__u6__f32 = (f32)v11__u6
+	cvt.rn.f32.s64 %f60, %rd98;
+	// f32 v10__u6__f32 = (f32)v10__u6
+	cvt.rn.f32.s64 %f61, %rd97;
+	// f32 v14__u6__f32 = where(v13__u6__f32_1, v11__u6__f32, v10__u6__f32)
+	selp.f32 %f62, %f60, %f61, %p38;
+	// i64 v14__u6 = (i64)v14__u6__f32
+	cvt.rzi.ftz.s64.f32 %rd102, %f62;
+	// bool v15__u6 = v14__u6 < v8
+	setp.lt.s64 %p39, %rd102, %rd33;
+	// i64 v16__u6 = (i64)v15__u6
+	selp.s64 %rd103, 1, 0, %p39;
+	// f32 v16__u6__f32 = (f32)v16__u6
+	selp.f32 %f63, 0f3F800000, 0f00000000, %p39;
+	// f32 acc0 <- add(acc0, v16__u6__f32)
+	add.rn.ftz.f32 %f7, %f7, %f63;
+	// i64 in10__u7 = load buf7[7]
+	ld.global.nc.s64 %rd104, [%rd7+56];
+	// i64 v9__u7 = in10__u7 * v2
+	mul.lo.s64 %rd105, %rd104, %rd18;
+	// i64 in11__u7 = load buf6[7]
+	ld.global.nc.s64 %rd106, [%rd6+56];
+	// i64 v10__u7 = in11__u7 + v9__u7
+	add.s64 %rd107, %rd106, %rd105;
+	// i64 v11__u7 = in11__u7 + v1
+	add.s64 %rd108, %rd106, %rd15;
+	// i64 in13__u7 = load buf5[7]
+	ld.global.nc.s64 %rd109, [%rd5+56];
+	// i32 in14__u7 = load buf1[(int)in13__u7 < 0 ? (int)in13__u7 + 129 : (int)in13__u7]
+	cvt.u32.u64 %r41, %rd109;
+	setp.lt.s32 %p40, %r41, 0;
+	add.s32 %r42, %r41, 129;
+	selp.s32 %r43, %r42, %r41, %p40;
+	mul.wide.s32 %rd110, %r43, 4;
+	add.s64 %rd111, %rd1, %rd110;
+	ld.global.nc.s32 %r44, [%rd111];
+	// f32 in14__u7__f32 = (f32)in14__u7
+	cvt.rn.f32.s32 %f64, %r44;
+	// bool v12__u7 = 0.0 != in14__u7__f32
+	setp.neu.ftz.f32 %p41, 0f00000000, %f64;
+	// bool in12__u7 = load buf0[7]
+	ld.global.nc.u8 %r45, [%rd0+7];
+	setp.ne.u32 %p42, %r45, 0;
+	// f32 v12__u7__f32 = (f32)v12__u7
+	selp.f32 %f65, 0f3F800000, 0f00000000, %p41;
+	// f32 in12__u7__f32 = (f32)in12__u7
+	selp.f32 %f66, 0f3F800000, 0f00000000, %p42;
+	// f32 v13__u7__f32 = v12__u7__f32 | in12__u7__f32
+	or.pred %p43, %p41, %p42;
+	selp.f32 %f67, 0f3F800000, 0f00000000, %p43;
+	// bool v13__u7 = (bool)v13__u7__f32
+	// f32 v13__u7__f32_1 = (f32)v13__u7
+	// f32 v11__u7__f32 = (f32)v11__u7
+	cvt.rn.f32.s64 %f68, %rd108;
+	// f32 v10__u7__f32 = (f32)v10__u7
+	cvt.rn.f32.s64 %f69, %rd107;
+	// f32 v14__u7__f32 = where(v13__u7__f32_1, v11__u7__f32, v10__u7__f32)
+	selp.f32 %f70, %f68, %f69, %p43;
+	// i64 v14__u7 = (i64)v14__u7__f32
+	cvt.rzi.ftz.s64.f32 %rd112, %f70;
+	// bool v15__u7 = v14__u7 < v8
+	setp.lt.s64 %p44, %rd112, %rd33;
+	// i64 v16__u7 = (i64)v15__u7
+	selp.s64 %rd113, 1, 0, %p44;
+	// f32 v16__u7__f32 = (f32)v16__u7
+	selp.f32 %f71, 0f3F800000, 0f00000000, %p44;
+	// f32 acc0 <- add(acc0, v16__u7__f32)
+	add.rn.ftz.f32 %f7, %f7, %f71;
+	// i64 in10__u8 = load buf7[8]
+	ld.global.nc.s64 %rd114, [%rd7+64];
+	// i64 v9__u8 = in10__u8 * v2
+	mul.lo.s64 %rd115, %rd114, %rd18;
+	// i64 in11__u8 = load buf6[8]
+	ld.global.nc.s64 %rd116, [%rd6+64];
+	// i64 v10__u8 = in11__u8 + v9__u8
+	add.s64 %rd117, %rd116, %rd115;
+	// i64 v11__u8 = in11__u8 + v1
+	add.s64 %rd118, %rd116, %rd15;
+	// i64 in13__u8 = load buf5[8]
+	ld.global.nc.s64 %rd119, [%rd5+64];
+	// i32 in14__u8 = load buf1[(int)in13__u8 < 0 ? (int)in13__u8 + 129 : (int)in13__u8]
+	cvt.u32.u64 %r46, %rd119;
+	setp.lt.s32 %p45, %r46, 0;
+	add.s32 %r47, %r46, 129;
+	selp.s32 %r48, %r47, %r46, %p45;
+	mul.wide.s32 %rd120, %r48, 4;
+	add.s64 %rd121, %rd1, %rd120;
+	ld.global.nc.s32 %r49, [%rd121];
+	// f32 in14__u8__f32 = (f32)in14__u8
+	cvt.rn.f32.s32 %f72, %r49;
+	// bool v12__u8 = 0.0 != in14__u8__f32
+	setp.neu.ftz.f32 %p46, 0f00000000, %f72;
+	// bool in12__u8 = load buf0[8]
+	ld.global.nc.u8 %r50, [%rd0+8];
+	setp.ne.u32 %p47, %r50, 0;
+	// f32 v12__u8__f32 = (f32)v12__u8
+	selp.f32 %f73, 0f3F800000, 0f00000000, %p46;
+	// f32 in12__u8__f32 = (f32)in12__u8
+	selp.f32 %f74, 0f3F800000, 0f00000000, %p47;
+	// f32 v13__u8__f32 = v12__u8__f32 | in12__u8__f32
+	or.pred %p48, %p46, %p47;
+	selp.f32 %f75, 0f3F800000, 0f00000000, %p48;
+	// bool v13__u8 = (bool)v13__u8__f32
+	// f32 v13__u8__f32_1 = (f32)v13__u8
+	// f32 v11__u8__f32 = (f32)v11__u8
+	cvt.rn.f32.s64 %f76, %rd118;
+	// f32 v10__u8__f32 = (f32)v10__u8
+	cvt.rn.f32.s64 %f77, %rd117;
+	// f32 v14__u8__f32 = where(v13__u8__f32_1, v11__u8__f32, v10__u8__f32)
+	selp.f32 %f78, %f76, %f77, %p48;
+	// i64 v14__u8 = (i64)v14__u8__f32
+	cvt.rzi.ftz.s64.f32 %rd122, %f78;
+	// bool v15__u8 = v14__u8 < v8
+	setp.lt.s64 %p49, %rd122, %rd33;
+	// i64 v16__u8 = (i64)v15__u8
+	selp.s64 %rd123, 1, 0, %p49;
+	// f32 v16__u8__f32 = (f32)v16__u8
+	selp.f32 %f79, 0f3F800000, 0f00000000, %p49;
+	// f32 acc0 <- add(acc0, v16__u8__f32)
+	add.rn.ftz.f32 %f7, %f7, %f79;
+	// i64 v17 = (i64)acc0
+	cvt.rzi.ftz.s64.f32 %rd124, %f7;
+	// if ((int)v17 < 0 ? (int)v17 + 9 : (int)v17) < 9:
+	cvt.u32.u64 %r51, %rd124;
+	setp.lt.s32 %p50, %r51, 0;
+	add.s32 %r52, %r51, 9;
+	selp.s32 %r53, %r52, %r51, %p50;
+	setp.lt.s32 %p51, %r53, 9;
+	@!%p51 bra L2;
+	// i64 buf8[(int)v17 < 0 ? (int)v17 + 9 : (int)v17] = in6
+	mul.wide.s32 %rd125, %r53, 8;
+	add.s64 %rd126, %rd10, %rd125;
+	st.global.s64 [%rd126], %rd24;
+L2:
+L1:
+	ret;
+}

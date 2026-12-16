@@ -1,0 +1,172 @@
+{
+  "source": "synthetic",
+  "experts": 128,
+  "top_k": 8,
+  "layers": 2,
+  "steps_per_layer": 48,
+  "upstream_checked": true,
+  "rows": [
+    {
+      "scenario": "matched",
+      "budget": 32,
+      "policy": "checkpoint",
+      "picks": 768,
+      "resident": 200,
+      "slot_hits": 95,
+      "copies": 473,
+      "direct": 0
+    },
+    {
+      "scenario": "matched",
+      "budget": 32,
+      "policy": "profiled",
+      "picks": 768,
+      "resident": 437,
+      "slot_hits": 62,
+      "copies": 269,
+      "direct": 0
+    },
+    {
+      "scenario": "matched",
+      "budget": 48,
+      "policy": "checkpoint",
+      "picks": 768,
+      "resident": 270,
+      "slot_hits": 96,
+      "copies": 402,
+      "direct": 0
+    },
+    {
+      "scenario": "matched",
+      "budget": 48,
+      "policy": "profiled",
+      "picks": 768,
+      "resident": 593,
+      "slot_hits": 13,
+      "copies": 162,
+      "direct": 0
+    },
+    {
+      "scenario": "matched",
+      "budget": 64,
+      "policy": "checkpoint",
+      "picks": 768,
+      "resident": 339,
+      "slot_hits": 96,
+      "copies": 333,
+      "direct": 0
+    },
+    {
+      "scenario": "matched",
+      "budget": 64,
+      "policy": "profiled",
+      "picks": 768,
+      "resident": 623,
+      "slot_hits": 17,
+      "copies": 128,
+      "direct": 0
+    },
+    {
+      "scenario": "matched",
+      "budget": 80,
+      "policy": "checkpoint",
+      "picks": 768,
+      "resident": 427,
+      "slot_hits": 102,
+      "copies": 239,
+      "direct": 0
+    },
+    {
+      "scenario": "matched",
+      "budget": 80,
+      "policy": "profiled",
+      "picks": 768,
+      "resident": 660,
+      "slot_hits": 17,
+      "copies": 91,
+      "direct": 0
+    },
+    {
+      "scenario": "shifted",
+      "budget": 32,
+      "policy": "checkpoint",
+      "picks": 768,
+      "resident": 133,
+      "slot_hits": 101,
+      "copies": 534,
+      "direct": 0
+    },
+    {
+      "scenario": "shifted",
+      "budget": 32,
+      "policy": "profiled",
+      "picks": 768,
+      "resident": 48,
+      "slot_hits": 104,
+      "copies": 616,
+      "direct": 0
+    },
+    {
+      "scenario": "shifted",
+      "budget": 48,
+      "policy": "checkpoint",
+      "picks": 768,
+      "resident": 233,
+      "slot_hits": 99,
+      "copies": 436,
+      "direct": 0
+    },
+    {
+      "scenario": "shifted",
+      "budget": 48,
+      "policy": "profiled",
+      "picks": 768,
+      "resident": 99,
+      "slot_hits": 105,
+      "copies": 564,
+      "direct": 0
+    },
+    {
+      "scenario": "shifted",
+      "budget": 64,
+      "policy": "checkpoint",
+      "picks": 768,
+      "resident": 328,
+      "slot_hits": 88,
+      "copies": 352,
+      "direct": 0
+    },
+    {
+      "scenario": "shifted",
+      "budget": 64,
+      "policy": "profiled",
+      "picks": 768,
+      "resident": 208,
+      "slot_hits": 104,
+      "copies": 456,
+      "direct": 0
+    },
+    {
+      "scenario": "shifted",
+      "budget": 80,
+      "policy": "checkpoint",
+      "picks": 768,
+      "resident": 417,
+      "slot_hits": 90,
+      "copies": 261,
+      "direct": 0
+    },
+    {
+      "scenario": "shifted",
+      "budget": 80,
+      "policy": "profiled",
+      "picks": 768,
+      "resident": 321,
+      "slot_hits": 102,
+      "copies": 345,
+      "direct": 0
+    }
+  ],
+  "emmy_ml": "0.3.27",
+  "torch": "2.12.1+cpu"
+}
